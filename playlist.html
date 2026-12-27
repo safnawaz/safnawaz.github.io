@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#161327">
+    <title>Songs for the Little Ones | Safiyyah Nawaz</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --ink: #171326;
+            --panel: #f3ead4;
+            --pink: #ff80bd;
+            --mint: #a7f3d0;
+            --blue: #9bd8ff;
+            --purple: #8272d9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 1.25rem 3rem;
+            color: #f9f2ff;
+            background-color: #161327;
+            background-image:
+                radial-gradient(circle at 12% 23%, #f9e7a9 0 1px, transparent 1.8px),
+                radial-gradient(circle at 83% 18%, #ff80bd 0 1px, transparent 1.8px),
+                radial-gradient(circle at 68% 77%, #9bd8ff 0 1px, transparent 1.8px),
+                radial-gradient(circle at 28% 85%, #f9e7a9 0 1px, transparent 1.8px),
+                linear-gradient(145deg, #211a39, #11101e 68%);
+            background-size: 137px 121px, 173px 157px, 191px 181px, 149px 167px, auto;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+        }
+
+        a {
+            color: var(--blue);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--pink);
+            outline-offset: 4px;
+        }
+
+        .page {
+            width: min(1120px, 100%);
+            margin: 0 auto;
+        }
+
+        .topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font: 700 0.75rem/1.4 "Courier New", monospace;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .topline a {
+            color: var(--mint);
+            text-decoration: none;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .eyebrow {
+            margin: 0 0 0.5rem;
+            color: var(--mint);
+            font: 700 0.8rem/1.5 "Courier New", monospace;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: #fff3ce;
+            font-size: clamp(2rem, 6vw, 4.25rem);
+            line-height: 1.05;
+            text-shadow: 3px 3px 0 #c7448d, 6px 6px 0 #473674;
+        }
+
+        .intro {
+            max-width: 39rem;
+            margin: 1rem auto 0;
+            color: #d6cde8;
+            line-height: 1.6;
+        }
+
+        .player-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+            align-items: start;
+            gap: 1.5rem;
+        }
+
+        .player-layout > div,
+        .side-column {
+            min-width: 0;
+        }
+
+        .tv {
+            position: relative;
+            padding: 1.25rem;
+            border: 3px solid #fff9e9;
+            border-radius: 2.2rem;
+            background: linear-gradient(145deg, #fff5dc, #c8bda8 72%, #a59a89);
+            box-shadow:
+                0 0 0 5px #736b66,
+                0 0 0 8px #2b2636,
+                0 18px 35px #080711a8,
+                inset 3px 3px 4px #fff;
+        }
+
+        .tv::before,
+        .tv::after {
+            position: absolute;
+            z-index: -1;
+            top: -2.35rem;
+            left: 50%;
+            width: 5px;
+            height: 3.2rem;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #777, #f8f2e7, #777);
+            content: "";
+            transform-origin: bottom;
+        }
+
+        .tv::before {
+            transform: translateX(-50%) rotate(-24deg);
+        }
+
+        .tv::after {
+            transform: translateX(-50%) rotate(24deg);
+        }
+
+        .screen {
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            border: 8px solid #39333d;
+            border-radius: 1.25rem;
+            background: #07070b;
+            box-shadow: inset 0 0 18px #000, 0 2px 3px #fff9e9;
+        }
+
+        .screen iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .tv-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0.35rem 0.15rem;
+            color: #37313a;
+        }
+
+        .tv-label {
+            font: 700 0.72rem/1.4 "Courier New", monospace;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .tv-dials {
+            display: flex;
+            gap: 0.55rem;
+        }
+
+        .dial {
+            width: 2rem;
+            height: 2rem;
+            border: 3px solid #fff9ea;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #79717b, #39333d);
+            box-shadow: 1px 2px 2px #625a54;
+        }
+
+        .speaker {
+            width: 4rem;
+            height: 1.7rem;
+            border-radius: 0.5rem;
+            background: repeating-linear-gradient(0deg, #8b8175 0 2px, #d6cbb8 2px 4px);
+        }
+
+        .song-info {
+            margin: 1.25rem 0 0;
+            color: #322a3a;
+        }
+
+        .song-info h2 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .song-info p {
+            margin: 0.25rem 0 0;
+            color: #615568;
+        }
+
+        .side-column {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .card {
+            padding: 1.25rem;
+            border: 2px solid #fff6d8;
+            border-radius: 0.75rem;
+            color: #f8f0ff;
+            background: #29233eeF;
+            box-shadow: 5px 5px 0 #090812;
+        }
+
+        .card h2 {
+            margin: 0 0 0.9rem;
+            color: var(--mint);
+            font: 700 0.9rem/1.4 "Courier New", monospace;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .track-list {
+            display: grid;
+            gap: 0.55rem;
+        }
+
+        .track-button {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #786d95;
+            border-radius: 0.45rem;
+            color: #f8f0ff;
+            background: #211b32;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .track-button:hover,
+        .track-button[aria-current="true"] {
+            border-color: var(--pink);
+            background: #45304e;
+        }
+
+        .track-button[aria-current="true"]::before {
+            color: var(--pink);
+            content: "▶ ";
+        }
+
+        .lyrics {
+            min-height: 11rem;
+            color: #e3d9ee;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .lyrics-empty {
+            margin: 0;
+            color: #c9bddb;
+        }
+
+        .source-link {
+            display: inline-block;
+            margin-top: 0.9rem;
+            font-weight: 700;
+            text-underline-offset: 3px;
+        }
+
+        .how-to {
+            margin: 1rem 0 0;
+            color: #bdb1d0;
+            font-size: 0.82rem;
+            line-height: 1.55;
+        }
+
+        footer {
+            margin-top: 2.5rem;
+            color: #bdb1d0;
+            font: 0.75rem/1.5 "Courier New", monospace;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 1.5rem 1rem 2.5rem;
+            }
+
+            .player-layout {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .tv {
+                margin-top: 0.5rem;
+            }
+
+            .tv::before,
+            .tv::after {
+                top: -1.85rem;
+                height: 2.6rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .tv {
+                padding: 0.8rem;
+                border-radius: 1.5rem;
+            }
+
+            .screen {
+                border-width: 5px;
+            }
+
+            .speaker {
+                width: 3rem;
+            }
+
+            .topline {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="topline">
+            <a href="index.html">← Back to home</a>
+            <span>Now playing: channel 01</span>
+        </div>
+
+        <header>
+            <p class="eyebrow">A little mixtape for little ones</p>
+            <h1>Songs for the Little Ones</h1>
+            <p class="intro">A collection of songs parents have written about their children. Pick a track, settle in, and let the old TV roll.</p>
+        </header>
+
+        <section class="player-layout" aria-label="Song player and lyrics">
+            <div>
+                <div class="tv">
+                    <div class="screen">
+                        <iframe
+                            id="video-player"
+                            src="https://www.youtube.com/embed/Lt3IOdDE5iA?si=3OUW1huqow7-uq5u"
+                            title="YouTube video player"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="tv-controls" aria-hidden="true">
+                        <span class="tv-label">Retrovision · 2001</span>
+                        <span class="speaker"></span>
+                        <span class="tv-dials"><span class="dial"></span><span class="dial"></span></span>
+                    </div>
+                </div>
+                <div class="song-info" aria-live="polite">
+                    <h2 id="song-title">Beautiful Boy (Darling Boy)</h2>
+                    <p id="song-artist">John Lennon</p>
+                </div>
+            </div>
+
+            <aside class="side-column">
+                <section class="card" aria-labelledby="playlist-heading">
+                    <h2 id="playlist-heading">♪ The playlist</h2>
+                    <div class="track-list" id="track-list"></div>
+                </section>
+
+                <section class="card" aria-labelledby="lyrics-heading">
+                    <h2 id="lyrics-heading">Lyrics / liner notes</h2>
+                    <div class="lyrics" id="lyrics" aria-live="polite"></div>
+                    <a class="source-link" id="lyrics-link" href="https://genius.com/John-lennon-beautiful-boy-darling-boy-lyrics" target="_blank" rel="noopener noreferrer">Read lyrics on Genius ↗</a>
+                    <p class="how-to">To add more songs, duplicate a song entry in the playlist data in this page's script. Add lyrics there if you have permission to reproduce them; otherwise, link to their source.</p>
+                </section>
+            </aside>
+        </section>
+
+        <footer>♪ made for listening together ♪</footer>
+    </main>
+
+    <script>
+        // Add tracks here; keep lyrics empty when linking to an external lyrics source.
+        const songs = [
+            {
+                title: "Beautiful Boy (Darling Boy)",
+                artist: "John Lennon",
+                videoUrl: "https://www.youtube.com/embed/Lt3IOdDE5iA?si=3OUW1huqow7-uq5u",
+                lyricsUrl: "https://genius.com/John-lennon-beautiful-boy-darling-boy-lyrics",
+                lyrics: ""
+            }
+        ];
+
+        const videoPlayer = document.querySelector("#video-player");
+        const songTitle = document.querySelector("#song-title");
+        const songArtist = document.querySelector("#song-artist");
+        const trackList = document.querySelector("#track-list");
+        const lyricsPanel = document.querySelector("#lyrics");
+        const lyricsLink = document.querySelector("#lyrics-link");
+
+        function selectSong(index) {
+            const song = songs[index];
+            videoPlayer.src = song.videoUrl;
+            videoPlayer.title = `${song.title} by ${song.artist}`;
+            songTitle.textContent = song.title;
+            songArtist.textContent = song.artist;
+            lyricsLink.href = song.lyricsUrl;
+            lyricsPanel.replaceChildren();
+
+            if (song.lyrics.trim()) {
+                lyricsPanel.textContent = song.lyrics;
+            } else {
+                const note = document.createElement("p");
+                note.className = "lyrics-empty";
+                note.textContent = "Lyrics aren't included here yet. Use the source link below to read them.";
+                lyricsPanel.append(note);
+            }
+
+            trackList.querySelectorAll("button").forEach((button, buttonIndex) => {
+                button.setAttribute("aria-current", String(buttonIndex === index));
+            });
+        }
+
+        songs.forEach((song, index) => {
+            const button = document.createElement("button");
+            button.className = "track-button";
+            button.type = "button";
+            button.textContent = `${song.title} — ${song.artist}`;
+            button.addEventListener("click", () => selectSong(index));
+            trackList.append(button);
+        });
+
+        selectSong(0);
+    </script>
+</body>
+</html>
