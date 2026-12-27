@@ -243,7 +243,7 @@
 
         .side-column {
             display: grid;
-            grid-template-rows: minmax(0, 1fr) minmax(0, 3fr);
+            grid-template-rows: minmax(11.25rem, 1.4fr) minmax(0, 2.6fr);
             gap: clamp(0.5rem, 1.2vh, 0.9rem);
         }
 
@@ -271,10 +271,34 @@
         .track-list {
             display: grid;
             font-size: 0.8rem;
+            flex: 1 1 auto;
             min-height: 0;
             overflow-y: auto;
             gap: 0.25rem;
             overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: transparent transparent;
+        }
+
+        .track-list.is-scrolling,
+        .lyrics.is-scrolling {
+            scrollbar-color: var(--pink) transparent;
+        }
+
+        .track-list::-webkit-scrollbar,
+        .lyrics::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .track-list::-webkit-scrollbar-thumb,
+        .lyrics::-webkit-scrollbar-thumb {
+            border-radius: 999px;
+            background: transparent;
+        }
+
+        .track-list.is-scrolling::-webkit-scrollbar-thumb,
+        .lyrics.is-scrolling::-webkit-scrollbar-thumb {
+            background: var(--pink);
         }
 
         .now-playing-card {
@@ -282,27 +306,6 @@
             z-index: 2;
             gap: 0.4rem;
             overflow: visible;
-        }
-
-        .current-track {
-            position: relative;
-            margin: 0;
-            padding: 0.55rem 0.65rem;
-            overflow: hidden;
-            border: 1px solid var(--pink);
-            border-radius: 0.4rem;
-            background: #211b32;
-            color: #fff3ce;
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .current-track::before {
-            margin-right: 0.4rem;
-            color: var(--pink);
-            content: "▶";
         }
 
         .up-next {
@@ -354,6 +357,7 @@
         .track-button {
             position: relative;
             width: 100%;
+            min-height: 2rem;
             padding: 0.45rem 0.55rem;
             border: 1px solid #786d95;
             border-radius: 0.45rem;
@@ -362,6 +366,9 @@
             font: inherit;
             font-size: 0.8rem;
             text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             cursor: pointer;
         }
 
@@ -369,6 +376,10 @@
         .track-button[aria-current="true"] {
             border-color: var(--pink);
             background: #45304e;
+        }
+
+        .track-button[aria-current="true"] {
+            font-weight: 700;
         }
 
         .track-button[aria-current="true"]::before {
@@ -384,6 +395,8 @@
             line-height: 1.7;
             white-space: pre-wrap;
             overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: transparent transparent;
         }
 
         .lyrics-empty {
@@ -457,16 +470,16 @@
             .side-column {
                 height: auto;
                 min-height: 0;
-                grid-template-rows: auto auto;
+                grid-template-rows: 11.25rem minmax(14rem, clamp(14rem, 60vh, 30rem));
                 gap: 0.7rem;
             }
 
             .now-playing-card {
-                min-height: 7rem;
+                min-height: 0;
             }
 
             .lyrics-card {
-                min-height: 14rem;
+                min-height: 0;
             }
 
             .card {
@@ -537,7 +550,7 @@
 
         <header>
             <h1>New Life Mix</h1>
-            <p class="intro">A collection of songs parents have written about their children. </p>
+            <p class="intro">Across time, the arrival of new life in the world has been a source of inspiration to artists. Here I've compiled a collection of songs from parents to their children: musings, dedications, promises, and expressions of love. </p>
         </header>
 
         <section class="player-layout" aria-label="Song player and lyrics">
@@ -554,7 +567,7 @@
                         </iframe>
                     </div>
                     <div class="tv-controls">
-                        <span class="tv-label">siavision·1996</span>
+                        <span class="tv-label">sia-vision·1996</span>
                         <span class="speaker" aria-hidden="true"></span>
                         <div class="tv-dials">
                             <button class="dial-button" id="previous-track" type="button" aria-label="Previous track" title="Previous track"></button>
@@ -566,10 +579,7 @@
 
             <aside class="side-column">
                 <section class="card now-playing-card" aria-labelledby="playlist-heading">
-                    <p class="current-track" id="current-track" aria-live="polite"></p>
-
-                        <div class="track-list" id="track-list"></div>
-                    
+                    <div class="track-list" id="track-list"></div>
                 </section>
 
                 <section class="card lyrics-card" aria-labelledby="lyrics-heading">
@@ -594,6 +604,7 @@
             {
                 title: "Beautiful Boy (Darling Boy)",
                 artist: "John Lennon",
+                year: 1980,
                 videoUrl: "https://www.youtube.com/embed/Lt3IOdDE5iA?si=3OUW1huqow7-uq5u",
                 lyrics: `Close your eyes
 Have no fear
@@ -651,6 +662,7 @@ Bright and early
             {
                 title: "St. Judy's Comet",
                 artist: "Paul Simon",
+                year: 1973,
                 videoUrl: "https://www.youtube.com/embed/CQqLwKMEiOg?si=a_bhaZHjQZRyw4iq",
                 lyrics: `Little sleepy boy
 Do you know what time it is? 
@@ -714,6 +726,7 @@ Ooh, Fading fast
             {
                 title: "Sarah",
                 artist: "Thin Lizzy",
+                year: 1979,
                 videoUrl: "https://www.youtube.com/embed/z6ALdt53-_4?si=PiXeoFFBRYBHIZ38",
                 lyrics: `When you came in my life,ou changed my world
 My Sarah
@@ -765,97 +778,778 @@ Sarah Philomena
             {
                 title: "To Zion",
                 artist: "Lauryn Hill",
+                year: 1998,
                 videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
                 lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+I touched my belly overwhelmed
+By what I had been chosen to perform
+But then an angel came one day
+Told me to kneel down and pray
+For unto me a man-child would be born
+Woe this crazy circumstance
+I knew his life deserved a chance
+But everybody told me to be smart
+"Look at your career," they said
+"Lauryn, baby use your head"
+But instead I chose to use my heart
+
+Now the joy of my world
+Is in Zion! (Zion, Zion!)
+Now the joy of my world
+Is in Zion! (Zion, uhh, Zion!)
+
+How beautiful if nothing more
+Than to wait at Zion's door
+I've never been in love like this before
+Now let me pray to keep you from
+The perils that will surely come
+See life for you, my prince has just begun
+
+And I thank you for choosing me
+To come through unto life to be
+A beautiful reflection of His grace
+See I know that a gift so great
+Is only one God could create
+And I'm reminded every time I see your face
+
+That the joy (Joy)
+Of my world (World)
+Is in Zion (Is in Zion)
+Is in Zion (Is in Zion)
+Now the joy (Joy)
+Of my world (World)
+Is in Zion (Is in Zion, is in Zion)
+Now the joy (Joy)
+Of my world (World)
+Is in Zion (Is in Zion, is in Zion)
+Now the joy (Joy)
+Of my world (World)
+Is in Zion (Is in Zion, is in Zion)
+
+Marching, marching, marching, marching (Marching)
+To Zion, marching, marching, marching (We gon' march)
+Marching, marching, marching, marching
+To Zion, marching, beautiful, beautiful, Zion
+Marching, marching, marching, marching
+To Zion, marching, marching, marching
+Marching, marching, marching, marching
+To Zion, marching, beautiful, beautiful, Zion
+Marching, marching, marching, marching (My joy, my joy)
+To Zion, marching, marching, marching (My joy, my joy)
+Marching, marching, marching, marching (My joy, my joy)
+To Zion, marching, beautiful, beautiful, Zion (My joy, my joy)
+Marching, marching, marching, marching (My joy, my joy)
+To Zion, marching, marching, marching (My joy, my joy)
+Marching, marching, marching, marching (You're the joy)
+To Zion, marching, beautiful, beautiful, Zion (Of my life)
+Marching, marching, marching, marching (It is in Zion)
+To Zion, marching, marching, marching (Zion)
+Marching, marching, marching, marching (You're the joy)
+To Zion, marching, beautiful, beautiful, Zion (You're the joy of my life)
+Marching, beautiful, beautiful Zion (Is in Zion, Zion)
+Marching, beautiful, beautiful Zion (It is in Zion)
+Marching, beautiful, beautiful Zion
+Marching, beautiful, beautiful Zion
+Marching, beautiful, beautiful Zion
+Marching, beautiful, beautiful Zion
+Marching`
+            },
+            {
+                title: "Lovin' You",
+                artist: "Minnie Riperton",
+                year: 1974,
+                videoUrl: "https://www.youtube.com/embed/9I3UTG1dSTc?si=oTm6jQCv01zPooHI",
+                lyrics: `Lovin' you
+Is easy 'cause you're beautiful
+Makin' love with you
+Is all I wanna do
+Lovin' you
+Is more than just a dream come true
+And everything that I do
+Is out of lovin' you
+
+La la la la la, la la la la la
+La la la la la, la la la la la
+Do-do-do do do, ooh
+
+No one else can make me feel
+The colors that you bring
+Stay with me while we grow old
+And we will live each day in springtime
+
+'Cause lovin' you
+Has made my life so beautiful
+And every day of my life
+Is filled with lovin' you
+Lovin' you
+I see your soul come shinin' through
+And every time that we... ooh
+I'm more in love with you
+
+La la la la la, la la la la la
+La la la la la, la la la la la
+Do do do do do, ooh
+
+No one else can make me feel
+The colors that you bring
+Stay with me while we grow old
+And we will live each day in springtime
+
+'Cause lovin'
+You is easy cause you're beautiful
+And every day of my life
+Is filled with lovin' you
+Lovin' you
+I see your soul come shinin' through
+And every time that we... ooh
+I'm more in love with you
+
+La la la la la, la la la la la
+La la la la la, la la la la la
+Do do do do do, ooh
+
+Lovin' you
+La la la la la, la la la la la
+Do do do do do
+Dee do, dee do, dee do
+Maya, Maya, Maya, Maya
+Maya, Maya, Maya, Maya
+La la la la la la la la
+Dee do, dee do, dee do
+`
             },
             {
                 title: "For Baby (For Bobbie)",
                 artist: "John Denver",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 1973,
+                videoUrl: "https://www.youtube.com/embed/sM3kyj8sLRg?si=E6c9QTwyhViVKr4R", 
+                lyrics: `I'll walk in the rain by your side
+I'll cling to the warmth of your hand
+I'll do anything to keep you satisfied
+I'll love you more than anybody can
+
+And the wind will whisper your name to me
+Little birds will sing along in time
+Leaves will bow down when you walk by
+And morning bells will chime
+
+I'll be there when you're feeling down
+To kiss away the tears if you cry
+I'll share with you all the happiness I've found
+A reflection of the love in your eyes
+
+And I'll sing you the songs of the rainbow
+A whisper of the joy that is mine
+And leaves will bow down when you walk by
+And morning bells will chime
+
+I'll walk in the rain by your side
+I'll cling to the warmth of your tiny hand
+I'll do anything to help you understand
+And I'll love you more than anybody can
+
+And the wind will whisper your name to me
+Little birds will sing along in time
+Leaves will bow down when you walk by
+And morning bells will chime`
             },
             {
                 title: "Isn't She Lovely",
                 artist: "Stevie Wonder",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 1976,
+                videoUrl: "https://www.youtube.com/embed/kVme1NvQ4NU?si=jmYX9It5VAwzdLWV",
+                lyrics: `Isn't she lovely?
+Isn't she wonderful?
+Isn't she precious?
+Less than one minute old
+I never thought through love, we'd be
+Making one as lovely as she
+But isn't she lovely? Made from love
+
+Isn't she pretty?
+Truly the angel's best
+Boy, I'm so happy
+We have been heaven blessed
+I can't believe what God has done
+Through us, He's given life to one
+But isn't she lovely? Made from love
+
+Isn't she lovely?
+Life and love are the same
+Life is Aisha
+The meaning of her name
+Londie, it could have not been done
+Without you who conceived the one
+That's so very lovely, made from love`
             },
             {
                 title: "My High GummyGirl",
                 artist: "Blond in Car",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2023,
+                videoUrl: "https://www.youtube.com/embed/ORCIvLwk0ng?si=qRVoIJWB-SX2n_VR",
+                lyrics: `She says we saw Sinatra or what the fuck
+And by that she means the symphony
+She’s too high
+To wanna search for the perfect word
+Dancing to Russian hip hop in the back
+Wears a flea market pinkie ring from Tiffany
+It’s too tight
+To get it off, but she’s not concerned
+
+And I think she’s gonna be
+The kind of person that amazing things happen to
+I think she’s gonna be
+The kind of person that amazing things happen to
+
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+
+Escapee from a faraway galaxy
+Where the girls get married at seventeen
+No surprise
+If shе’ll never be undеrstood
+What’s the benefit of thinking about destiny?
+With the headphones on and she’s vibing
+Little smile
+Cuz it’s the best thing she’s ever heard
+
+And I think she’s gonna be
+The kind of person that knows how to be happier
+And I think she’s gonna be
+The kind of person that knows how to be happier
+
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+
+She knows how to be
+Knows how to be, ohhh
+She knows how to be
+Knows how to be
+Use the word happier
+Say the word happier
+She's my amazing gummygirl
+
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl
+She’s my high gummygirl
+High gummygirl`
             },
             {
                 title: "Time in a Bottle",
                 artist: "Jim Croce",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 1972,
+                videoUrl: "https://www.youtube.com/embed/i6rLH-X5fR8?si=pDhXM1ZzMEty8Xpi",
+                lyrics: `If I could save time in a bottle
+The first thing that I'd like to do
+Is to save every day 'til eternity passes away
+Just to spend them with you
+
+If I could make days last forever
+If words could make wishes come true
+I'd save every day like a treasure and then
+Again, I would spend them with you
+
+But there never seems to be enough time
+To do the things you want to do once you find them
+I've looked around enough to know
+That you're the one I want to go through time with
+
+If I had a box just for wishes
+And dreams that had never come true
+The box would be empty, except for the memory of how
+They were answered by you
+
+But there never seems to be enough time
+To do the things you want to do once you find them
+I've looked around enough to know
+That you're the one I want to go through time with`
             },
             {
                 title: "Danny's Song",
                 artist: "Loggins & Messina",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 1971,
+                videoUrl: "https://www.youtube.com/embed/322_GED6Ccs?si=vr3qY2G-64X98Fwa",
+                lyrics: `People smile and tell me I'm the lucky one
+And we've only just begun
+Think I'm gonna have a son
+He will be like she and me, as free as a dove
+Conceived in love
+Sun is gonna shine above
+
+And even though we ain't got money
+I'm so in love with you, honey
+And everything will bring a chain of love
+And in the morning, when I rise
+You bring a tear of joy to my eyes
+And tell me everything is gonna be alright
+
+Seems as though, a month ago, I was Beta-Chi
+Never got high
+Oh, I was a sorry guy
+And now, I smile and face the girl that shares my name
+Now I'm through with the game
+This boy will never be the same
+
+And even though we ain't got money
+I'm so in love with you, honey
+And everything will bring a chain of love
+And in the morning, when I rise
+You bring a tear of joy to my eyes
+And tell me everything is gonna be alright
+
+Pisces, Virgo rising is a very good sign
+Strong and kind
+And the little boy is mine
+Now I see a family where there once was none
+Now we've just begun
+Yeah, we're gonna fly to the sun
+
+And even though we ain't got money
+I'm so in love with you, honey
+And everything will bring a chain of love
+And in the morning, when I rise
+You bring a tear of joy to my eyes
+And tell me everything is gonna be alright
+
+Love the girl who holds the world in a paper cup
+Drink it up
+Love her and she'll bring you luck
+And if you find she helps your mind, better take her home
+Don't you live alone
+Try to earn what lovers own
+
+And even though we ain't got money
+I'm so in love with you, honey
+And everything will bring a chain of love
+And in the morning, when I rise
+You bring a tear of joy to my eyes
+And tell me everything is gonna be alright`
             },
             {
                 title: "Kooks",
                 artist: "David Bowie",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 1971,
+                videoUrl: "https://www.youtube.com/embed/6iJwWKHT-2o?si=_1NoAjBNFG2q13M3",
+                lyrics: `Will you stay in our lovers' story?
+If you stay you won't be sorry
+'Cause we believe in you
+Soon you'll grow, so take a chance
+With a couple of kooks hung up on romancing
+
+Will you stay in our lovers' story?
+If you stay you won't be sorry
+'Cause we believe in you
+Soon you'll grow, so take a chance
+With a couple of kooks hung up on romancing
+
+We bought a lot of things to keep you warm and dry
+And a funny old crib on which the paint won't dry
+I bought you a pair of shoes
+A trumpet you can blow and a book of rules
+On what to say to people when they pick on you
+'Cause if you stay with us you're going to be pretty kooky too
+
+Will you stay in our lovers' story?
+If you stay you won't be sorry
+'Cause we believe in you
+Soon you'll grow, so take a chance
+With a couple of kooks hung up on romancing
+
+And if you ever have to go to school
+Remember how they messed up this old fool
+Don't pick fights with the bullies or the cads
+'Cause I'm not much cop at punching other people's dads
+And if the homework brings you down
+Then we'll throw it on the fire and take the car downtown
+
+Will you stay in our lovers' story?
+If you stay you won't be sorry
+'Cause we believe in you
+Soon you'll grow, so take a chance
+With a couple of kooks hung up on romancing
+
+Will you stay in our lovers' story?
+If you stay you won't be sorry
+'Cause we believe in you
+Soon you'll grow, so take a chance
+With a couple of kooks hung up on romancing`
             },
             {
                 title: "I'll Be Your Pilot",
                 artist: "Belle and Sebastian",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2018,
+                videoUrl: "https://www.youtube.com/embed/JsL1fVhaNbg?si=DSpfoCXITWw7KWuf",
+                lyrics: `I’ve got your dreams completely
+I’ve got them locked away
+And that doesn’t mean I own you
+Or control a hair of your sweet head
+
+I won’t leave you to suffer
+I won’t let them prevail
+I know a trap door, shortcut
+Gate into the wilds of the free air
+
+Lying here in the sweet Sahara
+Thousand miles to the nearest problem
+I see you sleep, it’s amazingly sweet
+I will keep you safe, I’ll be your pilot
+
+It’s tough to become a grown up
+Put it off while you can
+I tell you that when you land in the real world
+It’s like quicksand
+
+Grabbing for what is owed you
+Crying for what is gone
+Playing the game to look and feel and think
+The same as the next child
+
+Lying here in the sweet Sahara
+Thousand miles to the nearest problem
+I see you sleep, it’s amazingly sweet
+I will keep you safe, I’ll be your pilot
+
+Lying here with a busted engine
+Sun and sky and the sound of silence
+I feel your presence, no, it doesn't make sense
+You can sign me up, I’ll be your pilot
+
+Lying here in the sweet Sahara
+Thousand miles to the nearest problem
+I see you sleep, it’s amazingly sweet
+I will keep you safe, I’ll be your pilot
+
+Lying here with a busted engine
+Sun and sky and the sound of silence
+I feel your presence, no, it doesn't make sense
+You can sign me up, I’ll be your pilot`
             },
             {
                 title: "C Sections and Railway Trestles",
                 artist: "The Avett Brothers",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2019,
+                videoUrl: "https://www.youtube.com/embed/vGlUrb3RkKE?si=uXF_VQVcKNAARVR-",
+                lyrics: `Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum, dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum, dum
+
+You're long and strong like a railway trestle
+Dad's just a muscle and mama just a vessel
+Meant to call, fawn over, nuzzle and nestle
+But dad's just a bear you can tackle down and wrestle
+Son, give me time I'm a bona fide mess'll
+If mama says no, maybe dad'll say yes'll
+Did you do wrong? Well, go ahead, confess'll
+Dad just a muscle and mama just a vessel
+
+You all blue and your mama like a rattle
+Came out looking like a Smurf in a battle
+Me in the nosebleeds, mama in the saddle
+Brave like a Sioux brave going into battle
+Emotion going like a stampede of cattle
+Real like rain and coffee in Seattle
+Anesthesiologist fiddle and faddle
+You all blue and your mama like a rattle
+
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum, dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum, dum
+
+Oh, life so clear like a Rivera mural
+Lucifer's teeth introduce the epidural
+Doctor Jones, do you need a heaven referral?
+God sent you down to me and my girl
+She's long and tall and healthy as hell
+But the plan went to hell when the little fella fell
+Boy went headfirst into her pelvis
+1956, shakin' like Elvis
+
+Yesterday-born and already thinkin'
+Body like a Ford and a mind like a Lincoln
+Mama and papa in love and sinkin'
+Into a brand new situation drinkin' up
+Coffee like a fish on the second and third shift
+Loving every single ever-loving minute of this
+Standing ovation for the OR specialist
+Let me get close, wanna give my son one kiss
+On his head
+
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum, dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum, dum
+
+Planning for the future; health and dental
+Picking up my baby boy easy and gentle
+Soup for the family, sausage and lentil
+Beans and greens, arugula and fentel
+Don't never sleep, I'm about to go mental
+But nothing so far has been accidental
+Can't keep my life, so it's gotta be a rental
+Picking up my baby boy, easy and gentle
+
+Oh, you're long and strong like a railway trestle
+Dad just a muscle and mama just a vessel
+Meant to call, fawn over, cuddle and nestle
+But dad's just a bear you can tackle down and wrestle
+You can have a pop-tent or you can have a castle
+Try to change people but it's gonna be a hassle
+Don't have to be an astronaut for NASA
+But it's always good to get a gown and a tassel
+Son, have fun with your life it's a drama
+Just one period and all kinds of commas
+Now you got a onesie but then you get pajamas
+You know you've got me
+And you know you've got your mama
+
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum, dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum, bum-ba-dum-ba-dum
+Bum-bum-bum-bum-bum`
             },
             {
                 title: "Little Star",
                 artist: "Madonna",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 1998,
+                videoUrl: "https://www.youtube.com/embed/eq1U9jvQjmo?si=WzeFZ0heLsM_ZtH3",
+                lyrics: `Never forget who you are
+Little star
+Never forget how to dream
+Butterfly
+
+God gave a present to me
+Made of flesh and bones
+My life, my soul
+You make my spirit whole
+
+Never forget who you are
+Little star
+Shining brighter than all the stars in the sky
+Never forget how to dream
+Butterfly
+Never forget where you come from
+From love
+
+You are a treasure to me
+You are my star
+You breathe new life
+Into my broken heart
+
+Never forget who you are
+Little star
+Never forget how to dream
+Butterfly
+
+May the angels protect you
+And sadness forget you
+Little star
+There's no reason to weep
+Lay your head down to sleep
+Little star
+May goodness surround you
+My love, I have found you
+Little star
+Shining bright
+(Little star)
+You breathe new life
+Into my broken heart
+
+Never forget who you are
+Little star
+Shining brighter than all the stars in the sky
+Never forget how to dream
+Butterfly
+Flying higher than all the birds in the sky
+Never forget who you are
+Little star
+Never forget where you come from
+From love
+
+Little star
+Little star
+Little star
+From love`
             },
             {
                 title: "Cailin",
                 artist: "Unwritten Law",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
-            },
-            {
-                title: "Something to Love",
-                artist: "Jason Isbell and the 400 Unit",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 1998,
+                videoUrl: "https://www.youtube.com/embed/TaRW0EKqCuA?si=ymnHXsc6WURY890R",
+                lyrics: `Well it seemed like yesterday
+When the world was looking dark
+It felt so cold and grey
+And why the hell am I even here
+What's the purpose, all I feel is guilt and hate and fear
+Uh Huh, Yeah Yeah Yeah, Ohhh Ohhh
+
+'Til that day you came along
+My heart was empty
+Like the soul was missing from a song
+And I thought I'd loved a few, Yeah
+No one ever made me feel
+The way that you do
+
+And hey little girl
+Look what you do
+Oh, I love you
+Hey little girl, I love you
+
+Well I know I'm not always right
+And girl it breaks my heart
+When I have to see you cry
+So many things I wanna say, Yeah
+Now I know that you're the reason
+That I'm here today
+Whenever you're here
+Just stay near
+We'll be alright, yeah alright
+
+And hey little girl
+Look what you do
+Oh, I love you
+Hey little girl
+Look what you do, and you do
+When all my love starts running thin
+I got you my own Cailin
+Hey little girl, I love you
+
+(Yeah, Hit Me)
+
+Yeah, I'll be alright
+Hmm but I, I need you close
+Please stay tonight
+As long as you're here
+Just stay near
+We'll be alright, yeah alright
+
+And hey little girl
+Look what you do
+Oh, I love you
+Hey little girl
+Look what you do, and you do
+When all my love starts running thin
+I got you my own Cailin
+Hey little girl, Who I love
+Yeah little girl Who I love
+Hey little girl, Oh I love you`
             },
             {
                 title: "Unconditional I (Lookout Kid)",
                 artist: "Arcade Fire",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2022,
+                videoUrl: "https://www.youtube.com/embed/FdXRbOrsyRY?si=EzEItJQK3Bim2xfp",
+                lyrics: `Lookout kid, trust your heart
+You don't have to play the part they wrote for you
+Just be true
+There are things that you could do
+That no one else on earth could ever do
+But I can't teach you, I can't teach it to you
+
+Lookout kid, trust your mind
+But you can't trust it everytime
+You know it plays tricks on you
+And it don't give a damn if you are happy or you're sad
+But if you've lost it, don't feel bad
+'Cause it's alright to be sad
+
+Do-do-do-do, do-do-do-do
+Do-do, do-do, do-do, do-do-do-do
+Do-do-do-do, do-do-do-do
+Do-do, do-do, do-do, do-do-do-do
+Do-do-do-do, do-do-do-do
+Do-do-do-do, do-do-do-do
+Do-do-do-do
+
+Lookout kid, trust your body
+You can dance, and you can shake
+Things will break, you make mistakes
+You lose your friends, again and again
+'Cause nothing is ever perfect
+No one's perfect
+Lеt me say it again: no one's perfеct
+Right
+
+A lifetime of skinned knees
+And heartbreak comes so easy
+But a life without pain would be boring
+
+And if you feel it, it's fine
+I give you everything that's mine
+I give you my heart and my precious time
+
+Do-do-do-do, do-do-do-do
+Do-do, do-do, do-do-do-do-do
+
+Lookout kid, trust your soul
+It ain't hard to rock n' roll
+You know how to move your hips
+And you know God is cool with it
+Some people want the rock without the roll
+But we all know, there’s no God without soul
+Right
+
+A lifetime of skinned knees
+And heartbreak comes so easily
+But a life without you
+Would be boring for someone like me
+
+And if you feel it, it's fine
+I give you everything that's mine
+I give you my heart and my precious time
+(Precious time)
+(I'll give you everything)
+I give you my heart and my precious time
+
+Do-do-do-do, do-do-do-do
+Do-do, do-do, do-do-do-do-do
+
+Unconditional
+It's unconditional
+It's unconditional
+No matter what you do
+It's unconditional (Unconditional)
+It's unconditional (Unconditional)
+Unconditonal (No matter what you do)
+It's unconditional (Unconditional)`
             },
             {
                 title: "Hopes and Dreams",
                 artist: "Jordan Rakei",
+                year: 2024,
                 videoUrl: "https://www.youtube.com/embed/fhCWiETryMU?si=U-HdhEmMidzl9oVQ",
                 lyrics: `Of all my hopes and dreams
 WIth powers that I'd never known
@@ -943,74 +1637,450 @@ Hmmm-hmmm
             {
                 title: "Welcome",
                 artist: "Hey Rosetta!",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2012,
+                videoUrl: "https://www.youtube.com/embed/BUfLJUPLIzg?si=w_ow3mz9UN9hTJnr",
+                lyrics: `You'll be a bright light coming out of the dark
+All the doctors blinking hard
+You'll be lightning coming out of the storm
+It's a message, it's a miracle
+
+You'll do all right
+You've got your mother's eyes
+You've got your daddy's head
+Everything you need
+
+For this hard ride
+They'll be strapping you on
+All the ups and downs and you can't get off
+Yes, trouble we're handing off
+And you've got to do better than us
+
+It'll be all right
+You've got lots of time
+Got your daddy's love
+Everything you want
+
+I can feel you and what you're gonna be
+You'll be stronger, you'll be smarter than me
+Oh baby, I'll say it again
+You're the most incredible thing
+
+Sorry, this is it
+It's cold and hard and badly lit
+And there's no backing out of it
+So forget where you've been
+It'll never be that good again
+And we must only look ahead
+Soon you're 33
+And everything you tried to be
+Is pulled apart by fear and greed
+
+Let young hands build you up
+And carve your face in honest rock
+With sunlight on your noble jaw
+May young hands build you up
+I'm happy that you've come along
+I'm happy that you've come, I'm happy that you've come
+
+Oh baby, I'll say it again
+I'll say it again, I'll say it
+You're the most incredible thing`
             },
             {
                 title: "Boas Vindas",
                 artist: "Caetano Veloso",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 1991,
+                videoUrl: "https://www.youtube.com/embed/SyDrICb7NS8?si=r7Oq966SEksCiM65",
+                lyrics: `Sua mãe e eu
+Seu irmão e eu
+E a mãe do seu irmão
+Minha mãe e eu
+Meus irmãos e eu
+E os pais da sua mãe
+E a irmã da sua mãe
+Lhe damos as boas-vindas
+Boas-vindas, boas-vindas
+Venha conhecer a vida
+Eu digo que ela é gostosa
+Tem o sol e tem a lua
+Tem o medo e tem a rosa
+Eu digo que ela é gostosa
+Tem a noite e tem o dia
+A poesia e tem a prosa
+Eu digo que ela é gostosa
+Tem a morte e tem o amor
+E tem o mote e tem a glosa
+Eu digo que ela é gostosa
+Eu digo que ela é gostosa
+Sua mãe e eu
+Seu irmão e eu
+E o irmão da sua mãe`
             },
             {
                 title: "Turn the World On",
                 artist: "Bombay Bicycle Club",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2023,
+                videoUrl: "https://www.youtube.com/embed/pceJbMlc2_Q?si=zqmPidibTKUKVGt3",
+                lyrics: `You always think you've blinked and missed it
+On your last lap round the sun
+I never felt so optimistic
+Since the days when I was young
+I'd dream of growing old
+And all the things I thought I would have done
+
+Turn the world on
+
+You'll make a fine young man
+You'll smooth it out you'll see where I went wrong
+You'll find your merry gang
+They'll hang their bags a couple pegs along
+They're leaving one by one
+They're calling out they're begging you to come
+
+Turn the world on
+
+You make your bed just how you wanna
+Make your bed how you intend
+You takе the page and fold the cornеr
+Try to skip right to the end
+You'll dream of moving on
+To all the things you thought you would have done
+
+Turn the world on
+(It won't wait for you)`
             },
             {
                 title: "L'aurora",
                 artist: "Eros Ramazzotti",
+                year: 1996,
                 videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                lyrics: `Io non so se mai si avvererà
+Uno di quei sogni che uno fa
+Come questo che
+Non riesco a togliere dal cuore
+Da quando c'è
+
+Forse anche questo resterà
+Uno di quei sogni che uno fa
+Anche questo che
+Sto mettendo dentro a una canzone
+Ma giа che c'è
+Intanto che c'è
+Continuerò
+A sognare ancora un po'
+
+Sarà sarà l'aurora
+Per me sarà così
+Come uscire fuori
+Come respirare un'aria nuova
+Sempre di più
+E tu e tu amore
+Vedrai che presto tornerai
+Dove adesso non ci sei
+
+Forse un giorno tutto cambierà
+Più sereno intorno si vedrà
+Voglio dire che
+Forse andranno a posto tante cose
+Ecco perché
+Ecco perché
+Continuerò
+A sognare ancora un po'
+Uno dei sogni miei
+Quello che c'è in fondo al cuore non muore mai
+Se ci hai creduto una volta lo rifarai
+Se ci hai creduto davvero
+Come ci ho creduto io
+
+Sarà sarà l'aurora
+Per me sarа così
+Sarà sarà di più ancora
+Tutto il chiaro che farà
+
+Sarà sarà l'aurora
+Per me sarà così
+Sarà sarà di più ancora
+Tutto il chiaro che farà`
             },
             {
                 title: "Just the Two of Us",
                 artist: "Will Smith",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 1997,
+                videoUrl: "https://www.youtube.com/embed/_WamkRSDeD8?si=c8se-R3oRNcNgn55",
+                lyrics: `(Just the two of us, oh, hey)
+(Just the two of us)
+(Just the two of us)
+(Just the two of us)
+(Just the two of us)
+
+From the first time the doctor placed you in my arms
+I knew I'd meet death 'fore I'd let you meet harm
+Although questions arose in my mind, would I be man enough
+Against wrong, choose right and be standing up?
+From the hospital that first night
+Took a hour just to get the car seat in right
+People driving all fast, got me kinda upset
+Got you home safe, placed you in your bassinet
+That night, I don't think one wink I slept
+As I slipped out my bed, to your crib I crept
+Touched your head gently, felt my heart melt
+'Cause I knew I loved you more than life itself
+Then to my knees, and I begged the Lord, please
+Let me be a good daddy, all he needs
+Love, knowledge, discipline too
+I pledge my life to you
+
+Just the two of us, we can make it if we try
+Just the two of us (Just the two of us)
+Just the two of us, building castles in the sky
+Just the two of us, you and I
+
+Five years old, bringin' comedy
+Every time I look at you, I think, "Man, a little me"
+Just like me, wait and see, gonna be tall
+Makes me laugh 'cause you got your dad's ears and all
+Sometimes I wonder, what you gon' be?
+A general, a doctor, maybe an MC
+Haha, I wanna kiss you all the time
+But I will test that butt when you cut outta line, true that
+Uh-uh-uh, why you do that?
+I try to be a tough dad, but you be makin' me laugh
+Crazy joy, when I see the eyes of my baby boy
+I pledge to you, I will always do
+Everything I can, show you how to be a man
+Dignity, integrity, honor and
+I don't mind if you lose, long as you came with it
+And you can cry, ain't no shame in it
+It didn't work out with me and your mom
+But yo, push come to shove, you was conceived in love
+So, if the world attacks, and you slide off track
+Remember one fact, I got your back, uh
+
+Just the two of us, we can make it if we try
+Just the two of us (Just the two of us)
+Just the two of us, building castles in the sky
+Just the two of us, you and I, yeah
+
+It's a full-time job to be a good dad
+You got so much more stuff than I had
+I gotta study just to keep with the changin' times
+101 Dalmatians on your CD-ROM
+See, me, I'm tryin' to pretend I know
+On my PC where that CD go
+But yo, ain't nothin' promised, one day I'll be gone
+Feel the strife, but trust, life does go on
+But just in case, it's my place to impart
+One day, some girl's gonna break your heart
+And, ooh, ain't no pain like from the opposite sex
+Gonna hurt bad, but don't take it out on the next, son
+Throughout life, people will make you mad
+Disrespect you and treat you bad
+Let God deal with the things they do
+'Cause hate in your heart will consume you too
+Always tell the truth, say your prayers
+Hold doors, pull out chairs, easy on the swears
+You're living proof that dreams come true
+I love you and I'm here for you
+
+Just the two of us, we can make it if we try
+Just the two of us (Just the two of us)
+Just the two of us, building castles in the sky
+Just the two of us, you and I`
             },
             {
                 title: "Sail To The Moon",
                 artist: "Radiohead",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2003,
+                videoUrl: "https://www.youtube.com/embed/FjBvR8_nzq8?si=56YKe70ef027Qr-H",
+                lyrics: `I sucked the moon
+I spoke too soon
+And how much did it cost?
+I was dropped from moonbeams
+And sailed on shootin' stars
+
+Maybe you'll be president
+But know right from wrong
+Or in the flood you'll build an ark
+And sail us to the moon
+
+Sail us to (To) the moon
+Sail to the moon`
             },
             {
                 title: "A Song for Sleeping",
                 artist: "Stone Temple Pilots",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2001,
+                videoUrl: "https://www.youtube.com/embed/LYbLAcj6Lrg?si=_DEr6yq4LDKERHNE",
+                lyrics: `Finally I've met you
+The day has come
+You're more than beautiful
+And you're my son
+I don't deserve this
+I never thought it could be
+Quite like the moment
+When you first smiled at me
+A toothless, wonderful feeling
+Like I'd never seen
+It's you, Noah, it's you
+
+And when you lie down to sleep
+I'll protect you
+From the demons of the night
+While I'm watching you grow
+
+I'll pray
+There's so much I could teach you
+If you only have the time
+Pray
+There's so much God can teach you
+If you only have the time
+
+So will you tell me the little things?
+What does God look like?
+And angels' wings?
+I don't remember these things
+So would you teach them to me?
+So for the moment
+I'll watch you breathe
+And when you wake up in the morning
+And I pour the coffee
+You're always smiling sweetly
+
+And when you lie down to sleep
+I'll protect you
+From the demons of the night
+While I'm watching you grow
+
+I'll pray
+There's so much I could teach you
+If you only have the time
+Pray
+There's so much God can teach you
+If you only have the time
+
+I'll pray
+There's so much I could teach you
+If you only have the time
+Pray
+There's so much God can teach you
+If you only have the time
+I'll pray
+There's so much I could teach you
+If you only have the time`
             },
             {
                 title: "Limelight",
                 artist: "Tune-Yards",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2025,
+                videoUrl: "https://www.youtube.com/embed/oU4wLkBnwIM?si=xJ98q5bH_ubrMHKx",
+                lyrics: `Seven years until the jubilee
+Seven years until we have a jubilee
+Jubilee, jubilee
+
+Kid, this is my shit, don't listen to me
+It's all my shit, we'll all get free
+We all get free, in the family
+We all get free, we all get free
+Kid, this is my shit, don't listen to me
+But that's just it, let's all get free
+We all get free, in the family
+We all get free, we all get free
+
+You keep the rhythm alive
+Got to believe to survive
+
+Baby's alright, the kids are alright
+The baby was up all night
+Babies alright, shining so bright
+Put 'em in the limelight (Yeah-yeah)
+Baby's alright, the kids are alright
+The baby was up all night (Yeah-yeah)
+Babies alright, shining so bright
+Put 'em in the limelight (Yeah-yeah)
+
+Seven years until the jubilee (Ooh, seven years, seven years, seven years, seven years)
+Seven years until we have a jubilee
+Jubilee, jubilee
+
+It was a miracle, you and me
+And the dog and the cat, we all got free
+We all got free in the family
+We all get free, we all get free
+And the movie stars were ego-free
+We all became what we could never be
+See, we all get free, we all get free, we all get free
+
+(Do you see the life you're living?)
+I'm in the red, I know it, I know it, I'm in the red
+(Can you see the life you're living?)
+I'm nervous, but I'm ready, I'm nervous, but I'm ready
+(Let go of the life you're living)
+So much shit's about to go down
+(Let yourself see how free you can be)
+
+Baby's alright, the kids are alright
+The baby was up all night (Yeah-yeah)
+Babies alright, shining so bright
+Put 'em in the limelight
+Oh and nothing's ever gonna be the same
+Baby's alright, the kids are alright
+The baby was up all night
+Babies alright, shining so bright
+Put 'em in the limelight
+
+You too are someone's child
+Returning to the wild
+(Do you see the life you're living?)
+You too are someone's child
+(Let go of the life you're living)
+(Do you see the life you're living?)
+Returning to the wild
+(Let go of the life you're living)
+Returning to the wild
+(Let yourself see, how free you can be)
+
+Baby's alright, the kids are alright
+The baby was up all night (Yeah-yeah)
+Babies alright, shining so bright
+Put 'em in the limelight (Yeah-yeah)
+Baby's alright, the kids are alright
+The baby was up all night (Yeah-yeah)
+Babies alright, shining so bright
+Put 'em in the limelight (Yeah-yeah)
+Baby's alright, the kids are alright
+The baby was up all night
+Babies alright, shining so bright
+Put 'em in the limelight
+Baby's alright, the kids are alright
+The baby was up all night
+Babies alright, shining so bright
+Put 'em in the limelight`
             },
             {
                 title: "The Light",
                 artist: "Yussef Dayes",
-                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
-                lyrics: `Unsure of what the balance held
-I touch my belly overwhelmed`
+                year: 2023,
+                videoUrl: "https://www.youtube.com/embed/h0Ik2z7uq-E?si=MPbAfy8SjhKTwN4v",
+                lyrics: `*baby's babbling*`
             }
         ];
 
         const videoPlayer = document.querySelector("#video-player");
         const trackList = document.querySelector("#track-list");
-        const currentTrack = document.querySelector("#current-track");
         const lyricsPanel = document.querySelector("#lyrics");
         const lyricsLink = document.querySelector("#lyrics-link");
         let currentSongIndex = 0;
+
+        [trackList, lyricsPanel].forEach((panel) => {
+            let scrollEndTimer;
+            panel.addEventListener("scroll", () => {
+                panel.classList.add("is-scrolling");
+                window.clearTimeout(scrollEndTimer);
+                scrollEndTimer = window.setTimeout(() => {
+                    panel.classList.remove("is-scrolling");
+                }, 700);
+            }, { passive: true });
+        });
 
         function selectSong(index) {
             currentSongIndex = index;
@@ -1020,7 +2090,6 @@ I touch my belly overwhelmed`
                 : null;
             videoPlayer.src = song.videoUrl;
             videoPlayer.title = `${song.title} by ${song.artist}`;
-            currentTrack.textContent = `${song.title} — ${song.artist}`;
             lyricsLink.href = song.lyricsUrl;
             lyricsPanel.replaceChildren();
             lyricsPanel.hidden = Boolean(geniusLyrics);
