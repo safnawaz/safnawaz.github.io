@@ -2119,7 +2119,7 @@ Put 'em in the limelight`
             const button = document.createElement("button");
             button.className = "track-button";
             button.type = "button";
-            button.textContent = `${song.title} — ${song.artist}`;
+            button.textContent = `${song.title} — ${song.artist} (${song.year})`;
             button.addEventListener("click", () => {
                 selectSong(index);
             });
