@@ -4,11 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#161327">
-    <title>Songs for the Little Ones | Safiyyah Nawaz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <title>New Life Mix</title>
     <style>
         :root {
             color-scheme: dark;
-            --ink: #171326;
+            --ink: #f7ee76;
             --panel: #f3ead4;
             --pink: #ff80bd;
             --mint: #a7f3d0;
@@ -20,20 +23,61 @@
             box-sizing: border-box;
         }
 
+
+        .bitcount-grid-double-normal {
+        font-family: "Bitcount Grid Double", system-ui;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+        font-variation-settings:
+            "slnt" 0,
+            "CRSV" 0.5,
+            "ELSH" 0,
+            "ELXP" 0;
+        }
+
+        .space-mono-regular {
+        font-family: "Space Mono", monospace;
+        font-weight: 400;
+        font-style: normal;
+        }
+
+        .space-mono-bold {
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        }
+
+        .space-mono-regular-italic {
+        font-family: "Space Mono", monospace;
+        font-weight: 400;
+        font-style: italic;
+        }
+
+        .space-mono-bold-italic {
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: italic;
+        }
+
+
         body {
-            min-height: 100vh;
+            height: 100vh;
+            height: 100svh;
+            min-height: 0;
             margin: 0;
-            padding: 2rem 1.25rem 3rem;
+            padding: clamp(1.5rem, 4vh, 3rem) clamp(0.75rem, 2vw, 1.5rem);
+            overflow: hidden;
             color: #f9f2ff;
-            background-color: #161327;
+            background-color: #000000;
             background-image:
                 radial-gradient(circle at 12% 23%, #f9e7a9 0 1px, transparent 1.8px),
                 radial-gradient(circle at 83% 18%, #ff80bd 0 1px, transparent 1.8px),
                 radial-gradient(circle at 68% 77%, #9bd8ff 0 1px, transparent 1.8px),
-                radial-gradient(circle at 28% 85%, #f9e7a9 0 1px, transparent 1.8px),
-                linear-gradient(145deg, #211a39, #11101e 68%);
+                radial-gradient(circle at 28% 85%, #f9e7a9 0 1px, transparent 1.8px);
+
             background-size: 137px 121px, 173px 157px, 191px 181px, 149px 167px, auto;
-            font-family: "Trebuchet MS", Arial, sans-serif;
+            font-family: "Space Mono", monospace;
         }
 
         a {
@@ -48,68 +92,64 @@
 
         .page {
             width: min(1120px, 100%);
+            height: 100%;
             margin: 0 auto;
-        }
-
-        .topline {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            font: 700 0.75rem/1.4 "Courier New", monospace;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .topline a {
-            color: var(--mint);
-            text-decoration: none;
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            gap: clamp(0.75rem, 2vh, 1.5rem);
         }
 
         header {
-            margin-bottom: 2rem;
+            margin: 0;
             text-align: center;
-        }
-
-        .eyebrow {
-            margin: 0 0 0.5rem;
-            color: var(--mint);
-            font: 700 0.8rem/1.5 "Courier New", monospace;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
         }
 
         h1 {
             margin: 0;
-            color: #fff3ce;
+            font-family: "Bitcount Grid Double", system-ui;
+            color: #ffda22;
             font-size: clamp(2rem, 6vw, 4.25rem);
+            font-weight: 800;
             line-height: 1.05;
-            text-shadow: 3px 3px 0 #c7448d, 6px 6px 0 #473674;
+            text-shadow: 3px 3px 0 #f7af2b, 6px 6px 0 #473674;
         }
 
         .intro {
             max-width: 39rem;
-            margin: 1rem auto 0;
+            margin: 0.35rem auto 0;
             color: #d6cde8;
-            line-height: 1.6;
+            font-size: 0.9rem;
+            line-height: 1.3;
         }
 
         .player-layout {
+            min-height: 0;
             display: grid;
-            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-            align-items: start;
-            gap: 1.5rem;
+            grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+            align-items: stretch;
+            gap: clamp(0.8rem, 2vw, 1.5rem);
         }
 
-        .player-layout > div,
+        .left-column,
         .side-column {
             min-width: 0;
+            min-height: 0;
+        }
+
+        .left-column {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr);
         }
 
         .tv {
             position: relative;
-            padding: 1.25rem;
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0.8rem 1rem;
             border: 3px solid #fff9e9;
             border-radius: 2.2rem;
             background: linear-gradient(145deg, #fff5dc, #c8bda8 72%, #a59a89);
@@ -120,30 +160,12 @@
                 inset 3px 3px 4px #fff;
         }
 
-        .tv::before,
-        .tv::after {
-            position: absolute;
-            z-index: -1;
-            top: -2.35rem;
-            left: 50%;
-            width: 5px;
-            height: 3.2rem;
-            border-radius: 5px;
-            background: linear-gradient(90deg, #777, #f8f2e7, #777);
-            content: "";
-            transform-origin: bottom;
-        }
-
-        .tv::before {
-            transform: translateX(-50%) rotate(-24deg);
-        }
-
-        .tv::after {
-            transform: translateX(-50%) rotate(24deg);
-        }
-
         .screen {
             overflow: hidden;
+            width: 100%;
+            min-height: 0;
+            flex: 1;
+            max-height: 100%;
             aspect-ratio: 16 / 10;
             border: 8px solid #39333d;
             border-radius: 1.25rem;
@@ -159,6 +181,7 @@
         }
 
         .tv-controls {
+            position: relative;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -179,53 +202,66 @@
             gap: 0.55rem;
         }
 
-        .dial {
-            width: 2rem;
-            height: 2rem;
-            border: 3px solid #fff9ea;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #79717b, #39333d);
-            box-shadow: 1px 2px 2px #625a54;
-        }
-
         .speaker {
-            width: 4rem;
+            position: absolute;
+            left: 50%;
+            width: 8rem;
             height: 1.7rem;
             border-radius: 0.5rem;
             background: repeating-linear-gradient(0deg, #8b8175 0 2px, #d6cbb8 2px 4px);
+            transform: translateX(-50%);
         }
 
-        .song-info {
-            margin: 1.25rem 0 0;
-            color: #322a3a;
+        .dial-button {
+            display: grid;
+            width: 2rem;
+            height: 2rem;
+            place-items: center;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #79717b, #39333d);
+            box-shadow: 1px 2px 2px #625a54;
+            cursor: pointer;
         }
 
-        .song-info h2 {
-            margin: 0;
-            font-size: 1.3rem;
+        .dial-button::before {
+            width: 1.45rem;
+            height: 1.45rem;
+            border: 3px solid #fff9ea;
+            border-radius: 50%;
+            content: "";
         }
 
-        .song-info p {
-            margin: 0.25rem 0 0;
-            color: #615568;
+        .dial-button:hover {
+            filter: brightness(1.2);
+        }
+
+        .dial-button:active {
+            transform: translateY(1px);
         }
 
         .side-column {
             display: grid;
-            gap: 1rem;
+            grid-template-rows: minmax(0, 1fr) minmax(0, 3fr);
+            gap: clamp(0.5rem, 1.2vh, 0.9rem);
         }
 
         .card {
-            padding: 1.25rem;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: .75rem;
             border: 2px solid #fff6d8;
-            border-radius: 0.75rem;
+            border-radius: 0rem;
             color: #f8f0ff;
-            background: #29233eeF;
-            box-shadow: 5px 5px 0 #090812;
+            background: #3f122eef;
         }
 
         .card h2 {
-            margin: 0 0 0.9rem;
+            flex: 0 0 auto;
+            margin: 0 0 0.5rem;
             color: var(--mint);
             font: 700 0.9rem/1.4 "Courier New", monospace;
             letter-spacing: 0.1em;
@@ -234,17 +270,97 @@
 
         .track-list {
             display: grid;
-            gap: 0.55rem;
+            font-size: 0.8rem;
+            min-height: 0;
+            overflow-y: auto;
+            gap: 0.25rem;
+            overscroll-behavior: contain;
+        }
+
+        .now-playing-card {
+            position: relative;
+            z-index: 2;
+            gap: 0.4rem;
+            overflow: visible;
+        }
+
+        .current-track {
+            position: relative;
+            margin: 0;
+            padding: 0.55rem 0.65rem;
+            overflow: hidden;
+            border: 1px solid var(--pink);
+            border-radius: 0.4rem;
+            background: #211b32;
+            color: #fff3ce;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .current-track::before {
+            margin-right: 0.4rem;
+            color: var(--pink);
+            content: "▶";
+        }
+
+        .up-next {
+            position: relative;
+            min-height: 0;
+        }
+
+        .up-next summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--blue);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .up-next summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .up-next summary::after {
+            content: "▼";
+            font-size: 0.7rem;
+            transition: transform 160ms ease;
+        }
+
+        .up-next[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .up-next .track-list {
+            position: absolute;
+            z-index: 3;
+            top: 100%;
+            right: 0;
+            left: 0;
+            max-height: min(28vh, 12rem);
+            margin-top: 0.35rem;
+            padding: 0.5rem;
+            border: 1px solid #786d95;
+            border-radius: 0.45rem;
+            background: #29233e;
+            box-shadow: 0 6px 12px #090812aa;
         }
 
         .track-button {
+            position: relative;
             width: 100%;
-            padding: 0.75rem;
+            padding: 0.45rem 0.55rem;
             border: 1px solid #786d95;
             border-radius: 0.45rem;
             color: #f8f0ff;
             background: #211b32;
             font: inherit;
+            font-size: 0.8rem;
             text-align: left;
             cursor: pointer;
         }
@@ -261,10 +377,13 @@
         }
 
         .lyrics {
-            min-height: 11rem;
+            min-height: 0;
+            flex: 1;
+            overflow-y: auto;
             color: #e3d9ee;
             line-height: 1.7;
             white-space: pre-wrap;
+            overscroll-behavior: contain;
         }
 
         .lyrics-empty {
@@ -272,8 +391,13 @@
             color: #c9bddb;
         }
 
+        .lyrics iframe {
+            max-width: 100%;
+        }
+
         .source-link {
             display: inline-block;
+            flex: 0 0 auto;
             margin-top: 0.9rem;
             font-weight: 700;
             text-underline-offset: 3px;
@@ -287,36 +411,77 @@
         }
 
         footer {
-            margin-top: 2.5rem;
+            padding: 0.35rem 0;
             color: #bdb1d0;
-            font: 0.75rem/1.5 "Courier New", monospace;
+            font: 0.85rem/1.2 "Courier New", monospace;
             text-align: center;
         }
 
         @media (max-width: 760px) {
             body {
-                padding: 1.5rem 1rem 2.5rem;
+                height: auto;
+                min-height: 100svh;
+                padding: 1.5rem 0.7rem 2rem;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            .page {
+                height: auto;
+                min-height: calc(100svh - 3.5rem);
+                grid-template-rows: auto 1fr auto;
             }
 
             .player-layout {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto auto;
+                gap: 0.7rem;
+            }
+
+            .left-column {
+                height: auto;
             }
 
             .tv {
-                margin-top: 0.5rem;
+                height: auto;
+                flex: 0 0 auto;
+                padding: 0.8rem;
             }
 
-            .tv::before,
-            .tv::after {
-                top: -1.85rem;
-                height: 2.6rem;
+            .screen {
+                aspect-ratio: 16 / 10;
+                max-height: none;
+                flex: none;
+            }
+
+            .side-column {
+                height: auto;
+                min-height: 0;
+                grid-template-rows: auto auto;
+                gap: 0.7rem;
+            }
+
+            .now-playing-card {
+                min-height: 7rem;
+            }
+
+            .lyrics-card {
+                min-height: 14rem;
+            }
+
+            .card {
+                padding: 0.75rem;
+            }
+
+            .card h2 {
+                margin-bottom: 0.5rem;
+                font-size: 0.8rem;
             }
         }
 
         @media (max-width: 420px) {
             .tv {
-                padding: 0.8rem;
+                padding: 0.65rem;
                 border-radius: 1.5rem;
             }
 
@@ -328,27 +493,55 @@
                 width: 3rem;
             }
 
-            .topline {
-                font-size: 0.65rem;
+            .intro {
+                font-size: 0.75rem;
+            }
+
+            .tv-controls {
+                gap: 0.4rem;
+                padding-top: 0.5rem;
+            }
+
+            .tv-label {
+                font-size: 0.6rem;
+            }
+
+            .speaker {
+                width: 2rem;
+            }
+
+            .dial-button {
+                width: 1.45rem;
+                height: 1.45rem;
+            }
+
+            .dial-button::before {
+                width: 1rem;
+                height: 1rem;
+                border-width: 2px;
+            }
+
+            .lyrics {
+                font-size: 0.82rem;
+            }
+
+            .source-link {
+                font-size: 0.78rem;
             }
         }
+
     </style>
 </head>
 <body>
     <main class="page">
-        <div class="topline">
-            <a href="index.html">← Back to home</a>
-            <span>Now playing: channel 01</span>
-        </div>
 
         <header>
-            <p class="eyebrow">A little mixtape for little ones</p>
-            <h1>Songs for the Little Ones</h1>
-            <p class="intro">A collection of songs parents have written about their children. Pick a track, settle in, and let the old TV roll.</p>
+            <h1>New Life Mix</h1>
+            <p class="intro">A collection of songs parents have written about their children. </p>
         </header>
 
         <section class="player-layout" aria-label="Song player and lyrics">
-            <div>
+            <div class="left-column">
                 <div class="tv">
                     <div class="screen">
                         <iframe
@@ -360,63 +553,487 @@
                             allowfullscreen>
                         </iframe>
                     </div>
-                    <div class="tv-controls" aria-hidden="true">
-                        <span class="tv-label">Retrovision · 2001</span>
-                        <span class="speaker"></span>
-                        <span class="tv-dials"><span class="dial"></span><span class="dial"></span></span>
+                    <div class="tv-controls">
+                        <span class="tv-label">siavision·1996</span>
+                        <span class="speaker" aria-hidden="true"></span>
+                        <div class="tv-dials">
+                            <button class="dial-button" id="previous-track" type="button" aria-label="Previous track" title="Previous track"></button>
+                            <button class="dial-button" id="next-track" type="button" aria-label="Next track" title="Next track"></button>
+                        </div>
                     </div>
-                </div>
-                <div class="song-info" aria-live="polite">
-                    <h2 id="song-title">Beautiful Boy (Darling Boy)</h2>
-                    <p id="song-artist">John Lennon</p>
                 </div>
             </div>
 
             <aside class="side-column">
-                <section class="card" aria-labelledby="playlist-heading">
-                    <h2 id="playlist-heading">♪ The playlist</h2>
-                    <div class="track-list" id="track-list"></div>
+                <section class="card now-playing-card" aria-labelledby="playlist-heading">
+                    <p class="current-track" id="current-track" aria-live="polite"></p>
+
+                        <div class="track-list" id="track-list"></div>
+                    
                 </section>
 
-                <section class="card" aria-labelledby="lyrics-heading">
-                    <h2 id="lyrics-heading">Lyrics / liner notes</h2>
+                <section class="card lyrics-card" aria-labelledby="lyrics-heading">
                     <div class="lyrics" id="lyrics" aria-live="polite"></div>
-                    <a class="source-link" id="lyrics-link" href="https://genius.com/John-lennon-beautiful-boy-darling-boy-lyrics" target="_blank" rel="noopener noreferrer">Read lyrics on Genius ↗</a>
-                    <p class="how-to">To add more songs, duplicate a song entry in the playlist data in this page's script. Add lyrics there if you have permission to reproduce them; otherwise, link to their source.</p>
+
+                    <a class="source-link" id="lyrics-link" rel="noopener noreferrer"></a>
+
                 </section>
             </aside>
         </section>
 
-        <footer>♪ made for listening together ♪</footer>
+        <footer> Last updated: December 2026</footer>
     </main>
 
     <script>
-        // Add tracks here; keep lyrics empty when linking to an external lyrics source.
+        // ADD SONGS HERE: duplicate an entry and replace its details.
+        // videoUrl: copy the YouTube embed iframe's src URL.
+        // lyricsUrl: use the Genius song page URL.
+        // geniusSongId: optional; pair this with a static Genius embed snippet in the HTML above.
+        // lyrics: leave empty for a Genius embed/link, or add lyrics you have permission to reproduce.
         const songs = [
             {
                 title: "Beautiful Boy (Darling Boy)",
                 artist: "John Lennon",
                 videoUrl: "https://www.youtube.com/embed/Lt3IOdDE5iA?si=3OUW1huqow7-uq5u",
-                lyricsUrl: "https://genius.com/John-lennon-beautiful-boy-darling-boy-lyrics",
-                lyrics: ""
+                lyrics: `Close your eyes
+Have no fear
+The monster's gone, he's on the run
+And your daddy's here
+
+Beautiful, beautiful, beautiful
+Beautiful boy
+Beautiful, beautiful, beautiful
+Beautiful boy
+
+Before you go to sleep
+Say a little prayer
+Every day in every way
+It's getting better and better
+
+Beautiful, beautiful, beautiful
+Beautiful boy
+Beautiful, beautiful, beautiful
+Beautiful boy
+
+Out on the ocean sailing away
+I can hardly wait to see you come of age
+But I guess we'll both just have to be patient
+'Cause it's a long way to go
+A hard row to hoe
+Yes, it's a long way to go
+But in the meantime
+
+Before you cross the street
+Take my hand
+Life is what happens to you
+While you're busy making other plans
+
+Beautiful, beautiful, beautiful
+Beautiful boy
+Beautiful, beautiful, beautiful
+Beautiful boy
+
+Before you go to sleep
+Say a little prayer
+Every day in every way
+It's getting better and better
+
+Beautiful, beautiful, beautiful
+Beautiful boy
+
+Darlin', darlin', darlin'
+Darlin' Sean
+Goodnight, Sean
+See you in the morning
+Bright and early
+`
+            },
+            {
+                title: "St. Judy's Comet",
+                artist: "Paul Simon",
+                videoUrl: "https://www.youtube.com/embed/CQqLwKMEiOg?si=a_bhaZHjQZRyw4iq",
+                lyrics: `Little sleepy boy
+Do you know what time it is? 
+Well, the hour of your bedtime's 
+Long been past 
+And though I know you're fighting it 
+I can tell when you rub your eyes 
+You're fading fast 
+Oh, fading fast
+
+Won't you run, come see St. Judy's Comet
+Roll across the skies
+And leave a spray of diamonds
+In its wake
+I long to see St. Judy's Comet
+Sparkle in your eyes
+When you awake
+Oh, when you wake, awake
+
+Little boy
+Won't you lay your body down
+Little boy
+Won't you close your weary eyes
+Ain't nothing flashing but the fireflies
+
+Well, I sang it once
+Then I sang it twice
+I'm going to sing it three times more
+I'm going to stay 'til your resistance
+Is overcome
+'Cause if I can't sing my boy to sleep
+Well, it makes your famous daddy
+Look so dumb
+Hmm, look so dumb
+
+Won't you run, come see St. Judy's Comet
+Roll across the skies
+And leave a spray of diamonds
+In its wake
+I long to see St. Judy's Comet
+Sparkle in your eyes
+When you awake
+Oh, when you wake, awake
+
+Little boy, little boy
+Won't you lay your body down
+Little boy, little boy
+Won't you close your weary eyes
+Ain't nothing flashing but the fireflies
+
+Ooh, little sleepy boy
+Do you know what time it is?
+Well, the hour of your bedtime's
+Long been past
+And though I know you're fighting it
+I can tell when you rub your eyes
+That you're fading fast
+Ooh, Fading fast
+`
+            },
+            {
+                title: "Sarah",
+                artist: "Thin Lizzy",
+                videoUrl: "https://www.youtube.com/embed/z6ALdt53-_4?si=PiXeoFFBRYBHIZ38",
+                lyrics: `When you came in my life,ou changed my world
+My Sarah
+Everything seemed so right, my baby girl
+My Sarah
+
+You are all I want to know
+You hold my heart, so don't let go
+You are all I need to live
+My love to you, I'll give
+My Sarah
+
+When you begin to smile, you change my style
+My Sarah
+When I look in your eyes I see my prize
+My Sarah
+
+You are all I want to know
+You hold my heart, so don't let go
+You are all I need to live
+My love to you, I'll give
+
+You are all I want to know
+Oh, my Sarah
+Don't let go, oh no
+My Sarah
+
+You are all I want to know
+You hold my heart, so don't let go
+You are all I need to live
+My love to you, I'll always give
+You are all I want to know
+You hold my heart, so don't let go
+You are all I want to know
+Oh, my Sarah
+
+Yes, you changed my style with your baby smile
+Sarah
+Childlike charms keep me warm, hold you in my arms
+Sarah
+Change my world, my baby girl
+Sarah
+All I want to know, don't let go
+No, no, no, no, no, no, no, no, no
+Sarah
+Sarah Philomena
+`
+            },
+            {
+                title: "To Zion",
+                artist: "Lauryn Hill",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "For Baby (For Bobbie)",
+                artist: "John Denver",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Isn't She Lovely",
+                artist: "Stevie Wonder",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "My High GummyGirl",
+                artist: "Blond in Car",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Time in a Bottle",
+                artist: "Jim Croce",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Danny's Song",
+                artist: "Loggins & Messina",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Kooks",
+                artist: "David Bowie",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "I'll Be Your Pilot",
+                artist: "Belle and Sebastian",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "C Sections and Railway Trestles",
+                artist: "The Avett Brothers",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Little Star",
+                artist: "Madonna",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Cailin",
+                artist: "Unwritten Law",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Something to Love",
+                artist: "Jason Isbell and the 400 Unit",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Unconditional I (Lookout Kid)",
+                artist: "Arcade Fire",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Hopes and Dreams",
+                artist: "Jordan Rakei",
+                videoUrl: "https://www.youtube.com/embed/fhCWiETryMU?si=U-HdhEmMidzl9oVQ",
+                lyrics: `Of all my hopes and dreams
+WIth powers that I'd never known
+I'd throw it all away
+To live that special day
+
+Cause my heart is full of grace
+With the world showing on your face
+Our lessons over time
+May give us peace of mind
+
+Cause I thought I'd never be
+And feeling love again
+From a world that seemed to cry
+Gave life to cease your time
+(Mmm. cease your time)
+
+And so it seems
+That everybody knows
+It's the same when we both grow
+
+What's going on
+What's going on
+With love
+Why does it feel so strong
+How do you just belong
+
+Belong to us
+Belong to me
+Belong to everyone
+You had gone to meet
+
+Belong for good, yeah
+Belong to me, yeah
+Hold on and be anyone
+You could ever be
+
+Cause it's all in my head
+When I don't wanna be afraid
+But the sound of your voice
+Makes me feel safe
+
+I'm rested on the thought of you
+Cause I don't know what I would do with myself
+If you weren't around
+Yet the thought of being away makes me feel down
+
+Oh times have changed in my life
+Cause every time, every time I
+Have a hold of your hands
+Oh the wickedness inside disappears again
+
+Cause I believe my everything has come
+My everything has come
+My everything has come
+And the weight of it all fell away
+We've got the rest of our lives, yeah, mmmm
+I don't feel like I deserve a thing
+
+But that's the thing about love, yeah
+When it takes a hold, it takes a hold again
+You never let it go again, yeah
+
+Cause it's all in my head
+When I don't wanna be afraid
+But the sound of your voice
+Makes me feel safe
+
+I'm rested on the thought of you
+Cause I don't know what I would do with myself
+If you weren't around
+Yet the thought of being away makes me feel down
+
+Oh times have changed in my life
+Cause every time, every time I
+Have a hold of your hands
+Oh the wickedness inside disappears again
+
+Cause I believe my everything has come
+My everything has come
+My everything has come
+Hmmm-hmmm
+`
+            },
+            {
+                title: "Welcome",
+                artist: "Hey Rosetta!",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Boas Vindas",
+                artist: "Caetano Veloso",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Turn the World On",
+                artist: "Bombay Bicycle Club",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "L'aurora",
+                artist: "Eros Ramazzotti",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Just the Two of Us",
+                artist: "Will Smith",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Sail To The Moon",
+                artist: "Radiohead",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "A Song for Sleeping",
+                artist: "Stone Temple Pilots",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "Limelight",
+                artist: "Tune-Yards",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
+            },
+            {
+                title: "The Light",
+                artist: "Yussef Dayes",
+                videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                lyrics: `Unsure of what the balance held
+I touch my belly overwhelmed`
             }
         ];
 
         const videoPlayer = document.querySelector("#video-player");
-        const songTitle = document.querySelector("#song-title");
-        const songArtist = document.querySelector("#song-artist");
         const trackList = document.querySelector("#track-list");
+        const currentTrack = document.querySelector("#current-track");
         const lyricsPanel = document.querySelector("#lyrics");
         const lyricsLink = document.querySelector("#lyrics-link");
+        let currentSongIndex = 0;
 
         function selectSong(index) {
+            currentSongIndex = index;
             const song = songs[index];
+            const geniusLyrics = song.geniusSongId
+                ? document.getElementById(`genius-lyrics-${song.geniusSongId}`)
+                : null;
             videoPlayer.src = song.videoUrl;
             videoPlayer.title = `${song.title} by ${song.artist}`;
-            songTitle.textContent = song.title;
-            songArtist.textContent = song.artist;
+            currentTrack.textContent = `${song.title} — ${song.artist}`;
             lyricsLink.href = song.lyricsUrl;
             lyricsPanel.replaceChildren();
+            lyricsPanel.hidden = Boolean(geniusLyrics);
+            document.querySelectorAll(".lyrics[id^='genius-lyrics-']").forEach((panel) => {
+                panel.hidden = panel !== geniusLyrics;
+            });
+            trackList.querySelectorAll("button").forEach((button, buttonIndex) => {
+                button.setAttribute("aria-current", String(buttonIndex === index));
+            });
+
+            if (geniusLyrics) {
+                return;
+            }
 
             if (song.lyrics.trim()) {
                 lyricsPanel.textContent = song.lyrics;
@@ -427,9 +1044,6 @@
                 lyricsPanel.append(note);
             }
 
-            trackList.querySelectorAll("button").forEach((button, buttonIndex) => {
-                button.setAttribute("aria-current", String(buttonIndex === index));
-            });
         }
 
         songs.forEach((song, index) => {
@@ -437,8 +1051,18 @@
             button.className = "track-button";
             button.type = "button";
             button.textContent = `${song.title} — ${song.artist}`;
-            button.addEventListener("click", () => selectSong(index));
+            button.addEventListener("click", () => {
+                selectSong(index);
+            });
             trackList.append(button);
+        });
+
+        document.querySelector("#previous-track").addEventListener("click", () => {
+            selectSong((currentSongIndex - 1 + songs.length) % songs.length);
+        });
+
+        document.querySelector("#next-track").addEventListener("click", () => {
+            selectSong((currentSongIndex + 1) % songs.length);
         });
 
         selectSong(0);
