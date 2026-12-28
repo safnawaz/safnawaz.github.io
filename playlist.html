@@ -100,6 +100,7 @@
         }
 
         header {
+            position: relative;
             margin: 0;
             text-align: center;
         }
@@ -114,16 +115,95 @@
             text-shadow: 3px 3px 0 #f7af2b, 6px 6px 0 #473674;
         }
 
-        .intro {
-            max-width: 39rem;
-            margin: 0.35rem auto 0;
-            color: #d6cde8;
-            font-size: 0.9rem;
-            line-height: 1.3;
+        .help-button {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: grid;
+            width: 2.5rem;
+            height: 2.5rem;
+            place-items: center;
+            padding: 0;
+            border: 2px solid var(--pink);
+            border-radius: 50%;
+            color: #161327;
+            background: #000000;
+            font: 700 1.35rem/1 "Bitcount Grid Double", system-ui;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 #473674;
+        }
+
+        .help-button:hover {
+            background: var(--pink);
+        }
+
+        .help-dialog {
+            width: min(36rem, calc(100% - 2rem));
+            max-width: none;
+            max-height: min(85svh, 42rem);
+            padding: clamp(1.25rem, 4vw, 2rem);
+            overflow-y: auto;
+            border: 3px solid #fff6d8;
+            border-radius: 0.75rem;
+            color: #f8f0ff;
+            background: #241932;
+            box-shadow: 0 1rem 3rem #000b;
+        }
+
+        .help-dialog::backdrop {
+            background: #090711d9;
+            backdrop-filter: blur(3px);
+        }
+
+        .help-dialog h2 {
+            margin: 0 2.5rem 1rem 0;
+            color: var(--ink);
+            font: 700 clamp(1.5rem, 5vw, 2rem)/1.2 "Bitcount Grid Double", system-ui;
+        }
+
+        .help-dialog h3 {
+            margin: 1.25rem 0 0.4rem;
+            color: var(--mint);
+            font: 700 1rem/1.3 "Space Mono", monospace;
+        }
+
+        .help-dialog p,
+        .help-dialog li {
+            color: #e3d9ee;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .help-dialog p {
+            margin: 0.5rem 0;
+        }
+
+        .help-dialog ul {
+            margin: 0;
+            padding-left: 1.35rem;
+        }
+
+        .help-dialog li + li {
+            margin-top: 0.45rem;
+        }
+
+        .help-dialog-close {
+            position: sticky;
+            float: right;
+            top: 0;
+            margin: -0.5rem -0.5rem 0 0.5rem;
+            padding: 0.25rem 0.55rem;
+            border: 1px solid var(--pink);
+            border-radius: 0.3rem;
+            color: #fff;
+            background: #45233d;
+            font: 700 1.1rem/1.2 "Space Mono", monospace;
+            cursor: pointer;
         }
 
         .player-layout {
             min-height: 0;
+            margin-top: clamp(0.75rem, 2vh, 1.5rem);
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
             align-items: stretch;
@@ -186,7 +266,7 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
+            gap: 0.45rem 1rem;
             padding: 1rem 0.35rem 0.15rem;
             color: #37313a;
         }
@@ -202,8 +282,75 @@
             gap: 0.55rem;
         }
 
+        .video-mode-control {
+            z-index: 1;
+            flex: 0 0 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .video-mode-label {
+            color: #37313a;
+            font: 700 0.58rem/1.2 "Courier New", monospace;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .video-mode-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.2rem 0.45rem;
+            border: 1px solid #554b58;
+            border-radius: 999px;
+            color: #f8f0ff;
+            background: #29233e;
+            font: 700 0.58rem/1 "Space Mono", monospace;
+            cursor: pointer;
+        }
+
+        .video-mode-switch[aria-checked="true"] {
+            border-color: #9c426c;
+        }
+
+        .video-mode-switch:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .video-mode-track {
+            display: flex;
+            align-items: center;
+            width: 1.8rem;
+            height: 0.9rem;
+            padding: 0.1rem;
+            border-radius: 999px;
+            background: #71677c;
+            transition: background-color 160ms ease;
+        }
+
+        .video-mode-switch[aria-checked="true"] .video-mode-track {
+            background: var(--pink);
+        }
+
+        .video-mode-thumb {
+            width: 0.7rem;
+            height: 0.7rem;
+            border-radius: 50%;
+            background: #fff9e9;
+            box-shadow: 0 1px 2px #15111d88;
+            transition: transform 160ms ease;
+        }
+
+        .video-mode-switch[aria-checked="true"] .video-mode-thumb {
+            transform: translateX(0.9rem);
+        }
+
         .speaker {
             position: absolute;
+            top: 1rem;
             left: 50%;
             width: 8rem;
             height: 1.7rem;
@@ -243,8 +390,17 @@
 
         .side-column {
             display: grid;
-            grid-template-rows: minmax(11.25rem, 1.4fr) minmax(0, 2.6fr);
+            grid-template-rows: minmax(14.25rem, 1fr) minmax(0, 3fr);
             gap: clamp(0.5rem, 1.2vh, 0.9rem);
+        }
+
+        .tracklist-column,
+        .lyrics-column {
+            min-width: 0;
+            min-height: 0;
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+            gap: 0.5rem;
         }
 
         .card {
@@ -266,6 +422,15 @@
             font: 700 0.9rem/1.4 "Courier New", monospace;
             letter-spacing: 0.1em;
             text-transform: uppercase;
+        }
+
+        .panel-heading {
+            flex: 0 0 auto;
+            margin: 0;
+            color: var(--mint);
+            font: 700 1.5rem/1.2 "Bitcount Grid Double", system-ui;
+            text-transform: uppercase;
+            text-align: center;
         }
 
         .track-list {
@@ -306,6 +471,27 @@
             z-index: 2;
             gap: 0.4rem;
             overflow: visible;
+        }
+
+        .track-sort {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--mint);
+            font: 700 0.62rem/1.3 "Courier New", monospace;
+            text-transform: uppercase;
+        }
+
+        .track-sort select {
+            min-width: 0;
+            flex: 1;
+            padding: 0.35rem 0.4rem;
+            border: 1px solid #786d95;
+            border-radius: 0.3rem;
+            color: #f8f0ff;
+            background: #211b32;
+            font: 0.68rem/1.3 "Space Mono", monospace;
         }
 
         .up-next {
@@ -470,15 +656,12 @@
             .side-column {
                 height: auto;
                 min-height: 0;
-                grid-template-rows: 11.25rem minmax(14rem, clamp(14rem, 60vh, 30rem));
+                grid-template-rows: 14.25rem minmax(15rem, clamp(15rem, 60vh, 30rem));
                 gap: 0.7rem;
             }
 
-            .now-playing-card {
-                min-height: 0;
-            }
-
-            .lyrics-card {
+            .tracklist-column,
+            .lyrics-column {
                 min-height: 0;
             }
 
@@ -486,13 +669,16 @@
                 padding: 0.75rem;
             }
 
-            .card h2 {
-                margin-bottom: 0.5rem;
+            .panel-heading {
                 font-size: 0.8rem;
             }
         }
 
         @media (max-width: 420px) {
+            h1 {
+                font-size: clamp(1.7rem, 7vw, 2rem);
+            }
+
             .tv {
                 padding: 0.65rem;
                 border-radius: 1.5rem;
@@ -506,8 +692,10 @@
                 width: 3rem;
             }
 
-            .intro {
-                font-size: 0.75rem;
+            .help-button {
+                width: 2rem;
+                height: 2rem;
+                font-size: 1.1rem;
             }
 
             .tv-controls {
@@ -521,6 +709,7 @@
 
             .speaker {
                 width: 2rem;
+                top: 0.5rem;
             }
 
             .dial-button {
@@ -532,6 +721,10 @@
                 width: 1rem;
                 height: 1rem;
                 border-width: 2px;
+            }
+
+            .video-mode-switch {
+                font-size: 0.52rem;
             }
 
             .lyrics {
@@ -550,8 +743,21 @@
 
         <header>
             <h1>New Life Mix</h1>
-            <p class="intro">Across time, the arrival of new life in the world has been a source of inspiration to artists. Here I've compiled a collection of songs from parents to their children: musings, dedications, promises, and expressions of love. </p>
+            <button class="help-button" id="help-open" type="button" aria-label="How to use this playlist" aria-haspopup="dialog" aria-controls="help-dialog" style="color:whitesmoke; font-family: Helvetica; font-weight:200">?</button>
         </header>
+
+        <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+            <button class="help-dialog-close" id="help-close" type="button" aria-label="Close help">×</button>
+            <h2 id="help-title">New Life Mix: help</h2>
+            <p>Across time, the arrival of new life in the world has been a source of inspiration to artists. Here I've compiled a collection of songs from parents to their children: musings, dedications, promises, and expressions of love.</p>
+            <h3>Using the player</h3>
+            <ul>
+                <li>Use the TV knobs to move to the previous or next track.</li>
+                <li>Use the Video / Recording switch to change versions when a recording is available for that song. Add a song's recording embed link as its <code>recordingUrl</code> to enable the switch.</li>
+                <li>Use the Sort menu to arrange the tracklist by artist, song name, or year.</li>
+                <li>Select any track to play it and load its lyrics. Scroll the lyrics panel to read more; use the source link below the lyrics when provided.</li>
+            </ul>
+        </dialog>
 
         <section class="player-layout" aria-label="Song player and lyrics">
             <div class="left-column">
@@ -573,20 +779,41 @@
                             <button class="dial-button" id="previous-track" type="button" aria-label="Previous track" title="Previous track"></button>
                             <button class="dial-button" id="next-track" type="button" aria-label="Next track" title="Next track"></button>
                         </div>
+                        <div class="video-mode-control">
+                            <span class="video-mode-label">Video / Recording</span>
+                            <button class="video-mode-switch" id="video-mode-switch" type="button" role="switch" aria-checked="false" aria-label="Video or recording" disabled>
+                                <span>VIDEO</span>
+                                <span class="video-mode-track" aria-hidden="true"><span class="video-mode-thumb"></span></span>
+                                <span>REC</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <aside class="side-column">
-                <section class="card now-playing-card" aria-labelledby="playlist-heading">
-                    <div class="track-list" id="track-list"></div>
+                <section class="tracklist-column" aria-labelledby="playlist-heading">
+                    <h2 class="panel-heading" id="playlist-heading">Tracklist</h2>
+                    <div class="card now-playing-card">
+                        <label class="track-sort" for="track-sort">
+                            Sort
+                            <select id="track-sort">
+                                <option value="artist">Artist, A–Z</option>
+                                <option value="title">Song name, A–Z</option>
+                                <option value="year">Year, oldest first</option>
+                            </select>
+                        </label>
+                        <div class="track-list" id="track-list"></div>
+                    </div>
                 </section>
 
-                <section class="card lyrics-card" aria-labelledby="lyrics-heading">
-                    <div class="lyrics" id="lyrics" aria-live="polite"></div>
+                <section class="lyrics-column" aria-labelledby="lyrics-heading">
+                    <h2 class="panel-heading" id="lyrics-heading">Lyrics</h2>
+                    <div class="card lyrics-card">
+                        <div class="lyrics" id="lyrics" aria-live="polite"></div>
+                        <a class="source-link" id="lyrics-link" rel="noopener noreferrer"></a>
 
-                    <a class="source-link" id="lyrics-link" rel="noopener noreferrer"></a>
-
+                    </div>
                 </section>
             </aside>
         </section>
@@ -595,8 +822,25 @@
     </main>
 
     <script>
+        const helpDialog = document.querySelector("#help-dialog");
+        const helpOpenButton = document.querySelector("#help-open");
+
+        helpOpenButton.addEventListener("click", () => helpDialog.showModal());
+        document.querySelector("#help-close").addEventListener("click", () => helpDialog.close());
+        helpDialog.addEventListener("click", (event) => {
+            if (event.target === helpDialog) {
+                helpDialog.close();
+            }
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && helpDialog.open) {
+                helpDialog.close();
+            }
+        });
+
         // ADD SONGS HERE: duplicate an entry and replace its details.
         // videoUrl: copy the YouTube embed iframe's src URL.
+        // recordingUrl: add the YouTube embed URL for the song's recording; leave empty until available.
         // lyricsUrl: use the Genius song page URL.
         // geniusSongId: optional; pair this with a static Genius embed snippet in the HTML above.
         // lyrics: leave empty for a Genius embed/link, or add lyrics you have permission to reproduce.
@@ -606,6 +850,7 @@
                 artist: "John Lennon",
                 year: 1980,
                 videoUrl: "https://www.youtube.com/embed/Lt3IOdDE5iA?si=3OUW1huqow7-uq5u",
+                recordingUrl: "",
                 lyrics: `Close your eyes
 Have no fear
 The monster's gone, he's on the run
@@ -664,6 +909,7 @@ Bright and early
                 artist: "Paul Simon",
                 year: 1973,
                 videoUrl: "https://www.youtube.com/embed/CQqLwKMEiOg?si=a_bhaZHjQZRyw4iq",
+                recordingUrl: "",
                 lyrics: `Little sleepy boy
 Do you know what time it is? 
 Well, the hour of your bedtime's 
@@ -728,6 +974,7 @@ Ooh, Fading fast
                 artist: "Thin Lizzy",
                 year: 1979,
                 videoUrl: "https://www.youtube.com/embed/z6ALdt53-_4?si=PiXeoFFBRYBHIZ38",
+                recordingUrl: "",
                 lyrics: `When you came in my life,ou changed my world
 My Sarah
 Everything seemed so right, my baby girl
@@ -780,6 +1027,7 @@ Sarah Philomena
                 artist: "Lauryn Hill",
                 year: 1998,
                 videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                recordingUrl: "",
                 lyrics: `Unsure of what the balance held
 I touched my belly overwhelmed
 By what I had been chosen to perform
@@ -859,6 +1107,7 @@ Marching`
                 artist: "Minnie Riperton",
                 year: 1974,
                 videoUrl: "https://www.youtube.com/embed/9I3UTG1dSTc?si=oTm6jQCv01zPooHI",
+                recordingUrl: "https://www.youtube.com/embed/7MmEVWI8Ieo?si=hQgjgPFt4M3Zru-g",
                 lyrics: `Lovin' you
 Is easy 'cause you're beautiful
 Makin' love with you
@@ -923,6 +1172,7 @@ Dee do, dee do, dee do
                 artist: "John Denver",
                 year: 1973,
                 videoUrl: "https://www.youtube.com/embed/sM3kyj8sLRg?si=E6c9QTwyhViVKr4R", 
+                recordingUrl: "",
                 lyrics: `I'll walk in the rain by your side
 I'll cling to the warmth of your hand
 I'll do anything to keep you satisfied
@@ -958,6 +1208,7 @@ And morning bells will chime`
                 artist: "Stevie Wonder",
                 year: 1976,
                 videoUrl: "https://www.youtube.com/embed/kVme1NvQ4NU?si=jmYX9It5VAwzdLWV",
+                recordingUrl: "",
                 lyrics: `Isn't she lovely?
 Isn't she wonderful?
 Isn't she precious?
@@ -987,6 +1238,7 @@ That's so very lovely, made from love`
                 artist: "Blond in Car",
                 year: 2023,
                 videoUrl: "https://www.youtube.com/embed/ORCIvLwk0ng?si=qRVoIJWB-SX2n_VR",
+                recordingUrl: "https://www.youtube.com/embed/4G9vQ323wi8?si=QPh-dtcjcS7NqCem",
                 lyrics: `She says we saw Sinatra or what the fuck
 And by that she means the symphony
 She’s too high
@@ -1063,6 +1315,7 @@ High gummygirl`
                 artist: "Jim Croce",
                 year: 1972,
                 videoUrl: "https://www.youtube.com/embed/i6rLH-X5fR8?si=pDhXM1ZzMEty8Xpi",
+                recordingUrl: "",
                 lyrics: `If I could save time in a bottle
 The first thing that I'd like to do
 Is to save every day 'til eternity passes away
@@ -1093,6 +1346,7 @@ That you're the one I want to go through time with`
                 artist: "Loggins & Messina",
                 year: 1971,
                 videoUrl: "https://www.youtube.com/embed/322_GED6Ccs?si=vr3qY2G-64X98Fwa",
+                recordingUrl: "",
                 lyrics: `People smile and tell me I'm the lucky one
 And we've only just begun
 Think I'm gonna have a son
@@ -1154,6 +1408,7 @@ And tell me everything is gonna be alright`
                 artist: "David Bowie",
                 year: 1971,
                 videoUrl: "https://www.youtube.com/embed/6iJwWKHT-2o?si=_1NoAjBNFG2q13M3",
+                recordingUrl: "https://www.youtube.com/embed/6iJwWKHT-2o?si=_1NoAjBNFG2q13M3",
                 lyrics: `Will you stay in our lovers' story?
 If you stay you won't be sorry
 'Cause we believe in you
@@ -1203,6 +1458,7 @@ With a couple of kooks hung up on romancing`
                 artist: "Belle and Sebastian",
                 year: 2018,
                 videoUrl: "https://www.youtube.com/embed/JsL1fVhaNbg?si=DSpfoCXITWw7KWuf",
+                recordingUrl: "",
                 lyrics: `I’ve got your dreams completely
 I’ve got them locked away
 And that doesn’t mean I own you
@@ -1253,6 +1509,7 @@ You can sign me up, I’ll be your pilot`
                 artist: "The Avett Brothers",
                 year: 2019,
                 videoUrl: "https://www.youtube.com/embed/vGlUrb3RkKE?si=uXF_VQVcKNAARVR-",
+                recordingUrl: "",
                 lyrics: `Bum-bum, bum-ba-dum-ba-dum
 Bum-bum, bum-ba-dum-ba-dum
 Bum-bum, bum-ba-dum-ba-dum, dum
@@ -1345,7 +1602,8 @@ Bum-bum-bum-bum-bum`
                 title: "Little Star",
                 artist: "Madonna",
                 year: 1998,
-                videoUrl: "https://www.youtube.com/embed/eq1U9jvQjmo?si=WzeFZ0heLsM_ZtH3",
+                videoUrl: "https://www.youtube.com/embed/MJKM1Zuvns8?si=yX-ydLMrpl4n5Pen",
+                recordingUrl: "https://www.youtube.com/embed/eq1U9jvQjmo?si=WzeFZ0heLsM_ZtH3",
                 lyrics: `Never forget who you are
 Little star
 Never forget how to dream
@@ -1409,6 +1667,7 @@ From love`
                 artist: "Unwritten Law",
                 year: 1998,
                 videoUrl: "https://www.youtube.com/embed/TaRW0EKqCuA?si=ymnHXsc6WURY890R",
+                recordingUrl: "",
                 lyrics: `Well it seemed like yesterday
 When the world was looking dark
 It felt so cold and grey
@@ -1472,6 +1731,7 @@ Hey little girl, Oh I love you`
                 artist: "Arcade Fire",
                 year: 2022,
                 videoUrl: "https://www.youtube.com/embed/FdXRbOrsyRY?si=EzEItJQK3Bim2xfp",
+                recordingUrl: "https://www.youtube.com/embed/7RIsFd39gVg?si=fnN0XcZwfgjYVquI",
                 lyrics: `Lookout kid, trust your heart
 You don't have to play the part they wrote for you
 Just be true
@@ -1551,6 +1811,7 @@ It's unconditional (Unconditional)`
                 artist: "Jordan Rakei",
                 year: 2024,
                 videoUrl: "https://www.youtube.com/embed/fhCWiETryMU?si=U-HdhEmMidzl9oVQ",
+                recordingUrl: "",
                 lyrics: `Of all my hopes and dreams
 WIth powers that I'd never known
 I'd throw it all away
@@ -1639,6 +1900,7 @@ Hmmm-hmmm
                 artist: "Hey Rosetta!",
                 year: 2012,
                 videoUrl: "https://www.youtube.com/embed/BUfLJUPLIzg?si=w_ow3mz9UN9hTJnr",
+                recordingUrl: "",
                 lyrics: `You'll be a bright light coming out of the dark
 All the doctors blinking hard
 You'll be lightning coming out of the storm
@@ -1691,6 +1953,7 @@ You're the most incredible thing`
                 artist: "Caetano Veloso",
                 year: 1991,
                 videoUrl: "https://www.youtube.com/embed/SyDrICb7NS8?si=r7Oq966SEksCiM65",
+                recordingUrl: "",
                 lyrics: `Sua mãe e eu
 Seu irmão e eu
 E a mãe do seu irmão
@@ -1721,6 +1984,7 @@ E o irmão da sua mãe`
                 artist: "Bombay Bicycle Club",
                 year: 2023,
                 videoUrl: "https://www.youtube.com/embed/pceJbMlc2_Q?si=zqmPidibTKUKVGt3",
+                recordingUrl: "",
                 lyrics: `You always think you've blinked and missed it
 On your last lap round the sun
 I never felt so optimistic
@@ -1754,6 +2018,7 @@ Turn the world on
                 artist: "Eros Ramazzotti",
                 year: 1996,
                 videoUrl: "https://www.youtube.com/embed/yW-0n8okPRk?si=1eIFSu3mJx-sPfGs",
+                recordingUrl: "",
                 lyrics: `Io non so se mai si avvererà
 Uno di quei sogni che uno fa
 Come questo che
@@ -1807,6 +2072,7 @@ Tutto il chiaro che farà`
                 artist: "Will Smith",
                 year: 1997,
                 videoUrl: "https://www.youtube.com/embed/_WamkRSDeD8?si=c8se-R3oRNcNgn55",
+                recordingUrl: "",
                 lyrics: `(Just the two of us, oh, hey)
 (Just the two of us)
 (Just the two of us)
@@ -1892,6 +2158,7 @@ Just the two of us, you and I`
                 artist: "Radiohead",
                 year: 2003,
                 videoUrl: "https://www.youtube.com/embed/FjBvR8_nzq8?si=56YKe70ef027Qr-H",
+                recordingUrl: "",
                 lyrics: `I sucked the moon
 I spoke too soon
 And how much did it cost?
@@ -1911,6 +2178,7 @@ Sail to the moon`
                 artist: "Stone Temple Pilots",
                 year: 2001,
                 videoUrl: "https://www.youtube.com/embed/LYbLAcj6Lrg?si=_DEr6yq4LDKERHNE",
+                recordingUrl: "",
                 lyrics: `Finally I've met you
 The day has come
 You're more than beautiful
@@ -1973,6 +2241,7 @@ If you only have the time`
                 artist: "Tune-Yards",
                 year: 2025,
                 videoUrl: "https://www.youtube.com/embed/oU4wLkBnwIM?si=xJ98q5bH_ubrMHKx",
+                recordingUrl: "",
                 lyrics: `Seven years until the jubilee
 Seven years until we have a jubilee
 Jubilee, jubilee
@@ -2061,15 +2330,19 @@ Put 'em in the limelight`
                 artist: "Yussef Dayes",
                 year: 2023,
                 videoUrl: "https://www.youtube.com/embed/h0Ik2z7uq-E?si=MPbAfy8SjhKTwN4v",
+                recordingUrl: "",
                 lyrics: `*baby's babbling*`
             }
         ];
 
         const videoPlayer = document.querySelector("#video-player");
         const trackList = document.querySelector("#track-list");
+        const trackSort = document.querySelector("#track-sort");
         const lyricsPanel = document.querySelector("#lyrics");
         const lyricsLink = document.querySelector("#lyrics-link");
+        const videoModeSwitch = document.querySelector("#video-mode-switch");
         let currentSongIndex = 0;
+        let currentVideoMode = "video";
 
         [trackList, lyricsPanel].forEach((panel) => {
             let scrollEndTimer;
@@ -2082,22 +2355,72 @@ Put 'em in the limelight`
             }, { passive: true });
         });
 
+        function renderTrackList() {
+            const sortedSongs = songs
+                .map((song, index) => ({ song, index }))
+                .sort((a, b) => {
+                    if (trackSort.value === "artist") {
+                        return a.song.artist.localeCompare(b.song.artist, undefined, { sensitivity: "base" })
+                            || a.song.title.localeCompare(b.song.title, undefined, { sensitivity: "base" });
+                    }
+
+                    if (trackSort.value === "year") {
+                        return a.song.year - b.song.year
+                            || a.song.title.localeCompare(b.song.title, undefined, { sensitivity: "base" });
+                    }
+
+                    return a.song.title.localeCompare(b.song.title, undefined, { sensitivity: "base" });
+                });
+
+            trackList.replaceChildren();
+            sortedSongs.forEach(({ song, index }) => {
+                const button = document.createElement("button");
+                button.className = "track-button";
+                button.type = "button";
+                button.dataset.songIndex = String(index);
+                button.textContent = `${song.title} — ${song.artist} (${song.year})`;
+                button.setAttribute("aria-current", String(index === currentSongIndex));
+                button.addEventListener("click", () => selectSong(index));
+                trackList.append(button);
+            });
+            trackList.scrollTop = 0;
+        }
+
+        function updateVideoPlayer() {
+            const song = songs[currentSongIndex];
+            const recordingAvailable = Boolean(song.recordingUrl?.trim());
+            if (!recordingAvailable && currentVideoMode === "recording") {
+                currentVideoMode = "video";
+            }
+
+            videoModeSwitch.disabled = !recordingAvailable;
+            videoModeSwitch.setAttribute("aria-checked", String(currentVideoMode === "recording"));
+            videoModeSwitch.title = recordingAvailable
+                ? "Switch between the video/performance and recording"
+                : "Add a recordingUrl for this song to enable recording mode.";
+            const modeLabel = currentVideoMode === "recording" ? "recording" : "video";
+            videoPlayer.src = currentVideoMode === "recording" ? song.recordingUrl : song.videoUrl;
+            videoPlayer.title = `${song.title} by ${song.artist} — ${modeLabel}`;
+        }
+
         function selectSong(index) {
             currentSongIndex = index;
             const song = songs[index];
+            lyricsPanel.scrollTop = 0;
             const geniusLyrics = song.geniusSongId
                 ? document.getElementById(`genius-lyrics-${song.geniusSongId}`)
                 : null;
-            videoPlayer.src = song.videoUrl;
-            videoPlayer.title = `${song.title} by ${song.artist}`;
+            updateVideoPlayer();
             lyricsLink.href = song.lyricsUrl;
             lyricsPanel.replaceChildren();
+            lyricsPanel.scrollTop = 0;
             lyricsPanel.hidden = Boolean(geniusLyrics);
             document.querySelectorAll(".lyrics[id^='genius-lyrics-']").forEach((panel) => {
                 panel.hidden = panel !== geniusLyrics;
+                panel.scrollTop = 0;
             });
-            trackList.querySelectorAll("button").forEach((button, buttonIndex) => {
-                button.setAttribute("aria-current", String(buttonIndex === index));
+            trackList.querySelectorAll("button").forEach((button) => {
+                button.setAttribute("aria-current", String(button.dataset.songIndex === String(index)));
             });
 
             if (geniusLyrics) {
@@ -2115,16 +2438,13 @@ Put 'em in the limelight`
 
         }
 
-        songs.forEach((song, index) => {
-            const button = document.createElement("button");
-            button.className = "track-button";
-            button.type = "button";
-            button.textContent = `${song.title} — ${song.artist} (${song.year})`;
-            button.addEventListener("click", () => {
-                selectSong(index);
-            });
-            trackList.append(button);
+        trackSort.addEventListener("change", renderTrackList);
+        videoModeSwitch.addEventListener("click", () => {
+            currentVideoMode = currentVideoMode === "video" ? "recording" : "video";
+            updateVideoPlayer();
         });
+
+        renderTrackList();
 
         document.querySelector("#previous-track").addEventListener("click", () => {
             selectSong((currentSongIndex - 1 + songs.length) % songs.length);
