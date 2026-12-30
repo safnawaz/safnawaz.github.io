@@ -353,40 +353,42 @@
 
         .tv-controls {
             position: relative;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            grid-template-rows: auto auto;
             align-items: center;
-            gap: 0.45rem 1rem;
+            column-gap: 0.45rem;
+            row-gap: 0.15rem;
             padding: 1rem 0.35rem 0.15rem;
             color: #37313a;
         }
 
         .tv-label {
-            font: 700 0.72rem/1.4 "Courier New", monospace;
-            letter-spacing: 0.13em;
+            grid-column: 2;
+            grid-row: 2;
+            max-width: 7rem;
+            font: 700 0.55rem/1.2 "Courier New", monospace;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
+            text-align: center;
+            justify-self: center;
         }
 
         .tv-dials {
+            grid-column: 3;
+            grid-row: 1;
             display: flex;
+            justify-self: end;
             gap: 0.55rem;
         }
 
         .video-mode-control {
+            grid-column: 1;
+            grid-row: 1;
             z-index: 1;
-            flex: 0 0 100%;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 0.2rem;
-        }
-
-        .video-mode-label {
-            color: #37313a;
-            font: 700 0.58rem/1.2 "Courier New", monospace;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
+            justify-self: start;
         }
 
         .video-mode-switch {
@@ -440,14 +442,13 @@
         }
 
         .speaker {
-            position: absolute;
-            top: 1rem;
-            left: 50%;
-            width: 8rem;
-            height: 1.7rem;
+            grid-column: 2;
+            grid-row: 1;
+            width: 5rem;
+            height: 1rem;
+            justify-self: center;
             border-radius: 0.5rem;
             background: repeating-linear-gradient(0deg, #8b8175 0 2px, #d6cbb8 2px 4px);
-            transform: translateX(-50%);
         }
 
         .dial-button {
@@ -716,6 +717,32 @@
                 overflow-y: auto;
             }
 
+            header {
+                display: grid;
+                grid-template-columns: 1fr auto auto;
+                grid-template-rows: auto auto;
+                align-items: center;
+                gap: 0.4rem;
+            }
+
+            h1 {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                font-size: clamp(2.6rem, 7.8vw, 5.525rem);
+            }
+
+            .help-button {
+                position: static;
+                grid-column: 3;
+                grid-row: 1;
+            }
+
+            .playlist-button {
+                position: static;
+                grid-column: 2;
+                grid-row: 1;
+            }
+
             .page {
                 height: auto;
                 min-height: calc(100svh - 3.5rem);
@@ -761,13 +788,13 @@
             }
 
             .panel-heading {
-                font-size: 0.8rem;
+                font-size: 1.04rem;
             }
         }
 
         @media (max-width: 420px) {
             h1 {
-                font-size: clamp(1.7rem, 7vw, 2rem);
+                font-size: clamp(2.21rem, 9.1vw, 2.6rem);
             }
 
             .tv {
@@ -779,10 +806,6 @@
                 border-width: 5px;
             }
 
-            .speaker {
-                width: 3rem;
-            }
-
             .help-button {
                 width: 2rem;
                 height: 2rem;
@@ -790,17 +813,13 @@
             }
 
             .tv-controls {
-                gap: 0.4rem;
+                column-gap: 0.25rem;
+                row-gap: 0.12rem;
                 padding-top: 0.5rem;
             }
 
             .tv-label {
                 font-size: 0.6rem;
-            }
-
-            .speaker {
-                width: 2rem;
-                top: 0.5rem;
             }
 
             .dial-button {
@@ -814,8 +833,19 @@
                 border-width: 2px;
             }
 
+            .tv-label {
+                max-width: 5rem;
+                font-size: 0.48rem;
+            }
+
+            .speaker {
+                width: 1.5rem;
+                max-width: 3rem;
+            }
+
             .video-mode-switch {
                 font-size: 0.52rem;
+                gap: 0.3rem;
             }
 
             .lyrics {
@@ -824,6 +854,65 @@
 
             .source-link {
                 font-size: 0.78rem;
+            }
+        }
+
+        @media (max-width: 500px)
+            {
+                .speaker {
+                    width: 3rem;
+                }
+            }
+
+        @media (max-width: 360px) {
+            .tv-controls {
+                column-gap: 0.15rem;
+                row-gap: 0.15rem;
+            }
+
+            .tv-label {
+                max-width: 4rem;
+                font-size: 0.4rem;
+                letter-spacing: 0.04em;
+            }
+
+            .speaker {
+                width: 1rem;
+            }
+
+            .tv-dials {
+                gap: 0.15rem;
+            }
+
+            .dial-button {
+                width: 0.85rem;
+                height: 0.85rem;
+            }
+
+            .dial-button::before {
+                width: 0.6rem;
+                height: 0.6rem;
+                border-width: 1px;
+            }
+
+            .video-mode-switch {
+                gap: 0.08rem;
+                padding: 0.1rem 0.15rem;
+                font-size: 0.35rem;
+            }
+
+            .video-mode-track {
+                width: 0.8rem;
+                height: 0.65rem;
+            }
+
+            .video-mode-thumb {
+                width: 0.45rem;
+                height: 0.45rem;
+            }
+
+            .video-mode-switch[aria-checked="true"] .video-mode-thumb {
+                transform: translateX(0.35rem);
             }
         }
 
@@ -882,19 +971,18 @@
                         </iframe>
                     </div>
                     <div class="tv-controls">
-                        <span class="tv-label">sia-vision·1996</span>
-                        <span class="speaker" aria-hidden="true"></span>
-                        <div class="tv-dials">
-                            <button class="dial-button" id="previous-track" type="button" aria-label="Previous track" title="Previous track"></button>
-                            <button class="dial-button" id="next-track" type="button" aria-label="Next track" title="Next track"></button>
-                        </div>
                         <div class="video-mode-control">
-                            <span class="video-mode-label">Video / Recording</span>
                             <button class="video-mode-switch" id="video-mode-switch" type="button" role="switch" aria-checked="false" aria-label="Video or recording" disabled>
                                 <span>VIDEO</span>
                                 <span class="video-mode-track" aria-hidden="true"><span class="video-mode-thumb"></span></span>
                                 <span>REC</span>
                             </button>
+                        </div>
+                        <span class="speaker" aria-hidden="true"></span>
+                        <span class="tv-label">sia-vision 1996</span>
+                        <div class="tv-dials">
+                            <button class="dial-button" id="previous-track" type="button" aria-label="Previous track" title="Previous track"></button>
+                            <button class="dial-button" id="next-track" type="button" aria-label="Next track" title="Next track"></button>
                         </div>
                     </div>
                 </div>
@@ -927,7 +1015,8 @@
             </aside>
         </section>
 
-        <footer> Last updated: December 2026</footer>
+        <footer> Last updated: December 2026 <br> contact: nawazsafiyyah@proton.me</footer>
+        
     </main>
 
     <script>
